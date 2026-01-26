@@ -1,0 +1,163 @@
+.friends-container {
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    padding-bottom: 80px;
+}
+
+.friends-header {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.friends-header h1 {
+    font-size: 2rem;
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+.friends-header p {
+    color: #666;
+    margin-top: 5px;
+    font-size: 0.9rem;
+}
+
+section {
+    margin-bottom: 40px;
+}
+
+section h2 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Search */
+.player-search {
+    position: relative;
+}
+
+.search-input {
+    width: 100%;
+    padding: 16px;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-input:focus {
+    border-color: #666;
+}
+
+.search-loading {
+    text-align: center;
+    padding: 10px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.search-results {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Player Result Card */
+.player-result {
+    background: #111;
+    border: 1px solid #222;
+    padding: 12px 16px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: border-color 0.2s;
+}
+
+.player-result:hover {
+    border-color: #444;
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.player-avatar {
+    font-size: 2rem;
+}
+
+.player-name {
+    color: #fff;
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.player-id {
+    color: #666;
+    font-size: 0.8rem;
+    font-family: var(--font-mono);
+}
+
+.add-btn,
+.accept-btn {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.add-btn:active,
+.accept-btn:active {
+    transform: scale(0.95);
+}
+
+/* Friend Card */
+.friend-card {
+    background: #111;
+    border: 1px solid #222;
+    padding: 16px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.friend-card.request-card {
+    border-color: #444;
+}
+
+.friends-list,
+.requests-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.online-indicator {
+    width: 8px;
+    height: 8px;
+    background: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #10b981;
+}
+
+.empty-state,
+.loading {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+    font-size: 0.9rem;
+}

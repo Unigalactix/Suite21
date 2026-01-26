@@ -1,0 +1,160 @@
+/* ==============================================
+   GLOBAL ANIMATIONS & KEYFRAMES
+   ============================================== */
+
+/* Card Landing Animation */
+@keyframes cardLand {
+    from {
+        transform: translateY(-100px) rotate(10deg);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0) rotate(0);
+        opacity: 1;
+    }
+}
+
+/* Chip Pulse */
+@keyframes chipPulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Shimmer Loading Effect */
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+/* Toast Slide In */
+@keyframes slideInRight {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Fade In (Progressive Disclosure) */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.6s ease forwards;
+}
+
+/* ==============================================
+   LOADING STATES
+   ============================================== */
+
+.loading-skeleton {
+    background: linear-gradient(90deg,
+            #111 0%,
+            #222 50%,
+            #111 100%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+    border-radius: 8px;
+    height: 60px;
+}
+
+/* ==============================================
+   TOAST NOTIFICATIONS
+   ============================================== */
+
+.toast {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 16px 24px;
+    border-radius: 12px;
+    animation: slideInRight 0.3s ease;
+    z-index: 9999;
+    color: #fff;
+    font-weight: 500;
+    box-shadow: var(--shadow-lg);
+}
+
+.toast.success {
+    border-left: 3px solid var(--accent-emerald);
+}
+
+.toast.error {
+    border-left: 3px solid var(--accent-ruby);
+}
+
+/* ==============================================
+   UTILITY CLASSES
+   ============================================== */
+
+/* Smooth Scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Tabular Numbers for Currency */
+.balance,
+.hand-score,
+.bankroll,
+.current-bet,
+.player-bankroll {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Will-Change for Performance */
+.card-wrapper,
+.chip,
+.big-btn,
+.table-card {
+    will-change: transform;
+}
+
+/* Safe Area Insets (Mobile) */
+@supports (padding: max(0px)) {
+    .navbar {
+        padding-top: max(10px, env(safe-area-inset-top));
+        padding-bottom: max(10px, env(safe-area-inset-bottom));
+    }
+}
+
+/* Touch Targets (Min 44x44px) */
+.chip,
+.nav-item,
+.big-btn,
+.btn-text,
+.action-btn {
+    min-height: 44px;
+    min-width: 44px;
+}

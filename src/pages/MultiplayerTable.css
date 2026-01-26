@@ -1,0 +1,221 @@
+.multiplayer-table {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: rgba(0, 0, 0, 0.8);
+    border-bottom: 1px solid #222;
+}
+
+.game-message {
+    font-size: 0.9rem;
+    color: #888;
+    font-family: var(--font-mono);
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 0.9rem;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.back-btn:hover {
+    color: #fff;
+}
+
+/* Dealer Zone */
+.dealer-zone {
+    padding: 20px;
+    text-align: center;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.dealer-label {
+    font-size: 0.75rem;
+    color: #666;
+    letter-spacing: 2px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.dealer-cards {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.dealer-score {
+    background: #111;
+    color: #fff;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    border: 1px solid #333;
+}
+
+/* Players Grid */
+.players-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.player-spot {
+    background: #111;
+    border: 2px solid #222;
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: all 0.3s;
+}
+
+.player-spot.me {
+    border-color: #10b981;
+    background: rgba(16, 185, 129, 0.05);
+}
+
+.player-spot.active-turn {
+    border-color: #3b82f6;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+.player-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.player-avatar {
+    font-size: 1.5rem;
+}
+
+.player-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    flex: 1;
+}
+
+.turn-indicator {
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.player-hand-cards {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    min-height: 80px;
+}
+
+.player-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: #666;
+    font-family: var(--font-mono);
+}
+
+/* Game Controls */
+.game-controls {
+    padding: 20px;
+    background: linear-gradient(to top, #000 80%, transparent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.big-btn {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 16px 40px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.1s;
+    letter-spacing: 1px;
+}
+
+.big-btn:active {
+    transform: scale(0.95);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.action-btn {
+    background: #222;
+    color: #fff;
+    border: 2px solid #444;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.action-btn:active {
+    transform: scale(0.95);
+}
+
+.hit-btn:hover {
+    background: #333;
+    border-color: #10b981;
+}
+
+.stand-btn:hover {
+    background: #333;
+    border-color: #ef4444;
+}
+
+.waiting-message {
+    color: #666;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .players-grid {
+        grid-template-columns: 1fr;
+    }
+}

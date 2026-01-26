@@ -1,20 +1,27 @@
 :root {
-    /* Palette - Ultra Minimalist / Offsuit Style */
+    /* Palette - Layered Depth System */
     --bg-dark: #000000;
-    /* Pure Black */
-    --bg-panel: #000000;
+    /* Pure Black - Base layer */
+    --bg-panel: #0a0a0a;
+    /* Panels */
+    --bg-elevated: #111111;
+    /* Cards/Modals */
+    --bg-surface: #1a1a1a;
+    /* Interactive elements */
 
     --text-primary: #FFFFFF;
     --text-secondary: #666666;
     --text-tertiary: #333333;
 
-    /* Function over Form */
+    /* Accent Colors for States */
+    --accent-emerald: #10b981;
+    /* WIN states */
+    --accent-ruby: #ef4444;
+    /* BUST states */
     --brand-primary: #FFFFFF;
-    /* Actions are White */
-    --brand-danger: #FFFFFF;
-    /* Red is distracting, use White or Symbols */
-    --brand-accent: #FFFFFF;
-    --brand-gold: #FFFFFF;
+    --brand-danger: #ef4444;
+    --brand-accent: #10b981;
+    --brand-gold: #f59e0b;
 
     /* Spacing */
     --space-sm: 8px;
@@ -26,13 +33,17 @@
     --font-sans: 'Inter', -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
 
-    /* Borders - Thin Lines */
+    /* Borders */
     --radius-sm: 0px;
     --radius-md: 0px;
-    /* Sharp corners */
     --radius-lg: 0px;
     --radius-full: 999px;
 
     --border-subtle: 1px solid #333;
     --border-highlight: 1px solid #FFF;
+
+    /* Shadows - Multi-layer for depth */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 8px rgba(0, 0, 0, 0.2), 0 8px 16px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.4), 0 12px 24px rgba(0, 0, 0, 0.3), 0 20px 40px rgba(0, 0, 0, 0.2);
 }

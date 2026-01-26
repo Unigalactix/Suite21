@@ -5,3 +5,8 @@
 [build.environment]
   # Tell Netlify that these keys are safe to expose in the public bundle
   SECRETS_SCAN_OMIT_KEYS = "VITE_SUPABASE_URL,VITE_SUPABASE_KEY"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

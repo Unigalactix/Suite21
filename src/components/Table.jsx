@@ -120,7 +120,7 @@ const Table = ({ minBet = 5 }) => {
                 )}
 
                 {gameState === 'RESOLUTION' && (
-                    <button className="big-btn" style={{ marginTop: '20px' }} onClick={() => actions.deal()}>
+                    <button className="big-btn" style={{ marginTop: '20px' }} onClick={() => actions.resetRound()}>
                         NEW HAND
                     </button>
                 )}

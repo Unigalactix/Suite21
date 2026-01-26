@@ -163,3 +163,270 @@ export const saveGameSession = async (phone, bankroll) => {
             });
     }
 }
+
+// ============================================
+// MULTIPLAYER & FRIENDS FUNCTIONS
+// ============================================
+
+// Search for players by username or phone
+export const searchPlayers = async (query) => {
+    if (!query || query.length < 2) return [];
+
+    try {
+        const { data, error } = await supabase
+            .from('game_stats')
+            .select('player_id, username, avatar')
+            .or(`username.ilike.%${query}%,player_id.ilike.%${query}%`)
+            .limit(10);
+
+        if (error) throw error;
+        return data || [];
+    } catch (err) {
+        console.warn("Search error:", err);
+        return [];
+    }
+};
+
+// Send a friend request
+export const sendFriendRequest = async (userId, friendId) => {
+    if (!supabase) return null;
+
+    try {
+        const { data, error } = await supabase
+            .from('friends')
+            .insert({ user_id: userId, friend_id: friendId, status: 'pending' })
+            .select()
+            .single();
+
+        if (error) throw error;
+        return data;
+    } catch (err) {
+        console.warn("Friend request error:", err);
+        return null;
+    }
+};
+
+// Get user's friends list
+export const getFriends = async (userId) => {
+    if (!supabase) return [];
+
+    try {
+        const { data, error } = await supabase
+            .from('friends')
+            .select(`
+                id,
+                friend_id,
+                status,
+                game_stats!friends_friend_id_fkey(username, avatar, player_id)
+            `)
+            .eq('user_id', userId)
+            .eq('status', 'accepted');
+
+        if (error) throw error;
+        return data || [];
+    } catch (err) {
+        console.warn("Get friends error:", err);
+        return [];
+    }
+};
+
+// Get pending friend requests
+export const getPendingRequests = async (userId) => {
+    if (!supabase) return [];
+
+    try {
+        const { data, error } = await supabase
+            .from('friends')
+            .select(`
+                id,
+                user_id,
+                status,
+                game_stats!friends_user_id_fkey(username, avatar, player_id)
+            `)
+            .eq('friend_id', userId)
+            .eq('status', 'pending');
+
+        if (error) throw error;
+        return data || [];
+    } catch (err) {
+        console.warn("Get pending requests error:", err);
+        return [];
+    }
+};
+
+// Accept a friend request
+export const acceptFriendRequest = async (userId, friendId) => {
+    if (!supabase) return false;
+
+    try {
+        // Update the original request
+        await supabase
+            .from('friends')
+            .update({ status: 'accepted' })
+            .match({ user_id: friendId, friend_id: userId });
+
+        // Create reciprocal friendship
+        await supabase
+            .from('friends')
+            .insert({ user_id: userId, friend_id: friendId, status: 'accepted' });
+
+        return true;
+    } catch (err) {
+        console.warn("Accept request error:", err);
+        return false;
+    }
+};
+
+// Create a new room
+export const createRoom = async (hostId, roomName, minBet = 5, isPrivate = false) => {
+    if (!supabase) return null;
+
+    try {
+        const { data: room, error } = await supabase
+            .from('rooms')
+            .insert({
+                host_id: hostId,
+                name: roomName,
+                min_bet: minBet,
+                is_private: isPrivate
+            })
+            .select()
+            .single();
+
+        if (error) throw error;
+
+        // Auto-join host to room
+        await supabase
+            .from('room_players')
+            .insert({
+                room_id: room.id,
+                player_id: hostId,
+                seat_position: 0
+            });
+
+        return room;
+    } catch (err) {
+        console.warn("Create room error:", err);
+        return null;
+    }
+};
+
+// Get available rooms
+export const getAvailableRooms = async () => {
+    if (!supabase) return [];
+
+    try {
+        const { data, error } = await supabase
+            .from('rooms')
+            .select(`
+                id,
+                name,
+                min_bet,
+                max_players,
+                is_private,
+                status,
+                game_stats!rooms_host_id_fkey(username, avatar)
+            `)
+            .eq('status', 'waiting')
+            .order('created_at', { ascending: false })
+            .limit(20);
+
+        if (error) throw error;
+        return data || [];
+    } catch (err) {
+        console.warn("Get rooms error:", err);
+        return [];
+    }
+};
+
+// Join a room
+export const joinRoom = async (roomId, playerId) => {
+    if (!supabase) return null;
+
+    try {
+        // Check current player count
+        const { count } = await supabase
+            .from('room_players')
+            .select('*', { count: 'exact', head: true })
+            .eq('room_id', roomId);
+
+        // Check if room is full (max 4 players)
+        if (count >= 4) {
+            console.warn('Room is full');
+            return null;
+        }
+
+        // Check if player already in room
+        const { data: existing } = await supabase
+            .from('room_players')
+            .select('*')
+            .eq('room_id', roomId)
+            .eq('player_id', playerId)
+            .single();
+
+        if (existing) {
+            return existing; // Already joined
+        }
+
+        const { data, error } = await supabase
+            .from('room_players')
+            .insert({
+                room_id: roomId,
+                player_id: playerId,
+                seat_position: count || 0
+            })
+            .select()
+            .single();
+
+        if (error) throw error;
+        return data;
+    } catch (err) {
+        console.warn("Join room error:", err);
+        return null;
+    }
+};
+
+// Get players in a room
+export const getRoomPlayers = async (roomId) => {
+    if (!supabase) return [];
+
+    try {
+        const { data, error } = await supabase
+            .from('room_players')
+            .select(`
+                seat_position,
+                player_id,
+                bankroll,
+                current_bet,
+                game_stats(username, avatar)
+            `)
+            .eq('room_id', roomId)
+            .order('seat_position');
+
+        if (error) throw error;
+        return data || [];
+    } catch (err) {
+        console.warn("Get room players error:", err);
+        return [];
+    }
+};
+
+// Subscribe to room updates (real-time)
+export const subscribeToRoom = (roomId, callback) => {
+    if (!supabase) return null;
+
+    return supabase
+        .channel(`room:${roomId}`)
+        .on(
+            'postgres_changes',
+            {
+                event: '*',
+                schema: 'public',
+                table: 'room_players',
+                filter: `room_id=eq.${roomId}`
+            },
+            callback
+        )
+        .subscribe();
+};
+

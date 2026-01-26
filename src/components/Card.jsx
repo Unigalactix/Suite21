@@ -2,7 +2,7 @@ import React from 'react';
 
 const Card = ({ suit, rank, hidden = false }) => {
     const isRed = suit === '♥' || suit === '♦';
-    const color = isRed ? 'var(--brand-danger)' : 'var(--text-on-card)';
+    const color = isRed ? '#e60000' : '#111';
 
     if (hidden) {
         return <div className="card hidden-card" />;

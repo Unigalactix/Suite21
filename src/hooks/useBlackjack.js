@@ -101,7 +101,6 @@ export const useBlackjack = (user, updateUserBankroll) => {
         setMessage('');
         engine.setupDeck();
         engine.dealerHand = [];
-        engine.dealerHand = [];
         engine.seats.forEach(s => {
             s.hand = [];
             s.status = 'PLAYING';
@@ -137,6 +136,14 @@ export const useBlackjack = (user, updateUserBankroll) => {
             setGameState('PLAYING');
             setMessage('Your Turn');
         }
+    };
+
+    const resetRound = () => {
+        setGameState('BETTING');
+        setMessage('Place your bet');
+        engine.dealerHand = [];
+        engine.seats.forEach(s => s.hand = []);
+        updateState();
     };
 
     // Analytics State
@@ -314,6 +321,6 @@ export const useBlackjack = (user, updateUserBankroll) => {
         dealerScore,
         message,
         stats, // Export Accuracy
-        actions: { deal: dealGame, hit, stand, placeBet, clearBet, login, changeName }
+        actions: { deal: dealGame, hit, stand, placeBet, clearBet, login, changeName, resetRound }
     };
 };

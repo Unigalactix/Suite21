@@ -8,6 +8,20 @@
 .avatar-large {
     font-size: 4rem;
     margin-bottom: 10px;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+    animation: gentleGlow 3s ease-in-out infinite;
+}
+
+@keyframes gentleGlow {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.2));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.4));
+    }
 }
 
 .profile-header h2 {

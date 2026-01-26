@@ -138,19 +138,29 @@
     font-size: 0.9rem;
     padding: 16px 40px;
     border-radius: 99px;
-    /* Pill */
     border: none;
     cursor: pointer;
     letter-spacing: 1px;
-    transition: transform 0.1s;
+    transition: all 0.15s ease;
+    box-shadow: 0 4px 0 #ccc, 0 8px 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+    top: 0;
 }
 
 .big-btn:disabled {
     opacity: 0.3;
+    cursor: not-allowed;
 }
 
-.big-btn:active {
-    transform: scale(0.98);
+.big-btn:hover:not(:disabled) {
+    box-shadow: 0 6px 0 #ccc, 0 12px 24px rgba(0, 0, 0, 0.4);
+    top: -2px;
+}
+
+.big-btn:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #aaa, 0 4px 12px rgba(0, 0, 0, 0.2);
+    top: 2px;
 }
 
 .change-name-btn {

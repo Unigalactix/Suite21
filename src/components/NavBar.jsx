@@ -12,6 +12,8 @@ const NavBar = () => {
             <div className="nav-logo">Suite21</div>
             <div className="nav-links">
                 <NavLink to="/" className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>Lobby</NavLink>
+                <NavLink to="/friends" className="nav-item">Friends</NavLink>
+                <NavLink to="/rooms" className="nav-item">Rooms</NavLink>
                 <NavLink to="/profile" className="nav-item">Stats</NavLink>
                 <NavLink to="/store" className="nav-item store-link">Earn ₮</NavLink>
             </div>

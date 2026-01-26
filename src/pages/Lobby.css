@@ -10,14 +10,19 @@
 }
 
 .lobby-header h1 {
-    font-size: 2rem;
+    font-size: 2.5rem;
     margin: 0;
-    letter-spacing: -1px;
+    letter-spacing: -2px;
+    font-weight: 900;
 }
 
 .lobby-header p {
     color: #666;
     margin-top: 5px;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.75rem;
 }
 
 .tables-grid {
@@ -27,22 +32,23 @@
 }
 
 .table-card {
-    background: #111;
+    background: var(--bg-elevated);
     border: 1px solid #222;
     padding: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-radius: 4px;
-    /* Slight round logic */
+    border-radius: 8px;
     text-decoration: none;
     color: white;
-    transition: transform 0.2s, border-color 0.2s;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-md);
 }
 
 .table-card:hover {
-    transform: scale(1.02);
+    transform: translateY(-4px) scale(1.01);
     border-color: #444;
+    box-shadow: var(--shadow-lg);
 }
 
 .table-info h3 {

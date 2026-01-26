@@ -7,6 +7,11 @@ import Table from './components/Table';
 import Lobby from './pages/Lobby';
 import Store from './pages/Store';
 import Profile from './pages/Profile';
+import Friends from './pages/Friends';
+import Rooms from './pages/Rooms';
+import RoomLobby from './components/RoomLobby';
+import MultiplayerTable from './pages/MultiplayerTable';
+import ErrorBoundary from './components/ErrorBoundary';
 import { createProfile, getProfile } from './supabaseClient'; // Ensure imports
 
 // Wrapper to handle auth check before rendering routes
@@ -46,6 +51,10 @@ const AuthWrapper = () => {
                 <Route path="/" element={<Lobby />} />
                 <Route path="/store" element={<Store />} />
                 <Route path="/profile" element={<Profile />} />
+                <Route path="/friends" element={<Friends />} />
+                <Route path="/rooms" element={<Rooms />} />
+                <Route path="/room/:roomId" element={<RoomLobby />} />
+                <Route path="/multiplayer/:roomId" element={<MultiplayerTable />} />
                 <Route path="/table/:minBet" element={<TableWrapper />} />
                 <Route path="*" element={<Navigate to="/" />} />
             </Routes>
@@ -61,11 +70,13 @@ const TableWrapper = () => {
 
 function App() {
     return (
-        <UserProvider>
-            <Router>
-                <AuthWrapper />
-            </Router>
-        </UserProvider>
+        <ErrorBoundary>
+            <UserProvider>
+                <Router>
+                    <AuthWrapper />
+                </Router>
+            </UserProvider>
+        </ErrorBoundary>
     )
 }
 
