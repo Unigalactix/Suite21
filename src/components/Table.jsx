@@ -137,6 +137,7 @@ const Table = ({ minBet = 5 }) => {
                         onHit={actions.hit}
                         onStand={actions.stand}
                         onDeal={() => actions.deal()}
+                        onReset={() => actions.resetRound()}
                     />
                 )}
 
@@ -149,6 +150,9 @@ const Table = ({ minBet = 5 }) => {
 
             {/* Help Modal */}
             {showHelp && <HelpModal onClose={() => setShowHelp(false)} />}
+
+            {/* Gesture Hints */}
+            <GestureHints />
 
             {/* Game Result Overlay */}
             {gameResult && (
