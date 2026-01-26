@@ -6,261 +6,178 @@
     background-color: #000;
     color: #FFF;
     font-family: var(--font-sans);
-    justify-content: space-between;
 }
 
-/* Desktop: Wider, more spacious */
-@media (min-width: 1025px) {
-    .table-container {
-        height: auto;
-        min-height: 90vh;
-        padding: var(--space-xl) var(--space-lg);
-    }
-}
-
-.table-header {
+/* Top Header - Accuracy and Turn */
+.game-header {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    padding: var(--space-md);
-    min-height: 60px;
-    position: relative;
-    border-bottom: 1px solid #111;
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.accuracy-display {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.turn-display {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    font-weight: 500;
 }
 
 .help-btn {
-    position: absolute;
-    right: 20px;
-    width: 32px;
-    height: 32px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    background: var(--bg-elevated);
-    border: 1px solid #333;
-    color: #888;
+    color: var(--text-secondary);
     font-size: 1.2rem;
     font-weight: 600;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s;
+    transition: all var(--speed-fast);
 }
 
 .help-btn:hover {
-    border-color: #666;
-    color: #fff;
-    background: var(--bg-surface);
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
 }
 
-.message-area {
-    font-size: 1rem;
-    color: #888;
-    text-align: center;
-    min-height: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: 1;
-}
-
+/* Dealer Zone */
 .dealer-zone {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: var(--space-lg) 0;
-    min-height: 120px;
-}
-
-.player-area-centered {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: var(--space-lg) 0;
     flex: 1;
-    min-height: 180px;
-}
-
-.seats-row {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    position: relative;
-}
-
-.seat {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    transition: opacity 0.3s;
-}
-
-.bot-seat {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%) scale(0.6);
-    opacity: 0.3;
-}
-
-.bot-seat:first-child {
-    left: 20px;
-}
-
-.bot-seat:last-child {
-    right: 20px;
-}
-
-.player-seat-main {
-    z-index: 10;
-    transform: scale(1.0);
-}
-
-.player-stats {
-    display: flex;
-    gap: 20px;
     justify-content: center;
-    margin-top: 12px;
-    font-size: 0.75rem;
-    color: #666;
-    font-family: var(--font-mono);
+    align-items: center;
+    padding: var(--space-lg);
 }
 
-.player-stats .bankroll,
-.player-stats .current-bet {
+.zone-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: var(--space-md);
+}
+
+/* Player Zone */
+.player-zone {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: var(--space-lg);
+    padding-bottom: calc(var(--space-lg) + 80px);
+    /* Space for controls */
+}
+
+/* Bottom Stats */
+.bottom-stats {
+    padding: var(--space-md) var(--space-lg);
+    display: flex;
+    justify-content: center;
+    gap: var(--space-xl);
+    font-size: 0.85rem;
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+    border-top: 1px solid var(--border-subtle);
+}
+
+.stat-item {
+    text-transform: uppercase;
     letter-spacing: 0.5px;
 }
 
-.change-name-btn {
-    margin-top: 8px;
-    font-size: 0.7rem;
-    color: #666;
-    cursor: pointer;
-    transition: color 0.2s;
-}
-
-.change-name-btn:hover {
-    color: #fff;
-}
-
+/* Controls Area - Fixed at Bottom */
 .controls-area {
-    padding: var(--space-lg) var(--space-md);
+    position: fixed;
+    bottom: 60px;
+    /* Above navbar */
+    left: 0;
+    right: 0;
+    padding: var(--space-lg);
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    justify-content: center;
     gap: var(--space-md);
-    min-height: 200px;
-    justify-content: center;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95), transparent);
+    z-index: 50;
 }
 
-.betting-ui {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-lg);
-    width: 100%;
-}
-
-.chips-row {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-}
-
-/* Desktop: Larger chips */
-@media (min-width: 1025px) {
-    .chips-row {
-        gap: 20px;
-    }
-}
-
-.bet-actions {
-    display: flex;
-    gap: 30px;
-    align-items: center;
-    justify-content: center;
-}
-
-.btn-text {
-    background: none;
-    border: none;
-    color: #666;
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: color var(--speed-fast);
-}
-
-.btn-text:hover {
-    color: #FFF;
-}
-
-.big-btn {
-    background: #FFF;
-    color: #000;
-    font-family: var(--font-sans);
+/* Buttons - Matching Reference */
+.game-btn {
+    min-width: 140px;
+    padding: 18px 32px;
+    font-size: 1rem;
     font-weight: 600;
-    font-size: 0.9rem;
-    padding: 16px 40px;
-    border-radius: var(--radius-pill);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: var(--radius-md);
     border: none;
     cursor: pointer;
-    letter-spacing: 1px;
-    transition: all var(--speed-base);
-    box-shadow: var(--shadow-lg);
+    transition: all var(--speed-fast);
+    font-family: var(--font-sans);
 }
 
-.big-btn:disabled {
+.btn-hit {
+    background: var(--card-white);
+    color: #000;
+}
+
+.btn-hit:active {
+    transform: scale(0.95);
+}
+
+.btn-stand {
+    background: var(--card-dark);
+    color: var(--text-primary);
+    border: 1px solid var(--border-medium);
+}
+
+.btn-stand:active {
+    transform: scale(0.95);
+}
+
+.btn-deal {
+    background: var(--card-white);
+    color: #000;
+    min-width: 200px;
+}
+
+.btn-deal:disabled {
     opacity: 0.3;
     cursor: not-allowed;
 }
 
-.big-btn:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 0 #aaa, 0 12px 24px rgba(0, 0, 0, 0.4);
+/* Keyboard shortcuts hint */
+.shortcut-hint {
+    display: block;
+    font-size: 0.7rem;
+    opacity: 0.5;
+    margin-top: 4px;
+    font-family: var(--font-mono);
 }
 
-.big-btn:active:not(:disabled) {
-    transform: translateY(2px);
-    box-shadow: 0 2px 0 #ccc, 0 4px 12px rgba(0, 0, 0, 0.2);
-}
-
-/* Mobile Bottom Sheet - MOBILE ONLY */
-@media (max-width: 768px) {
-    .controls-area {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        background: var(--bg-elevated);
-        border-top: 1px solid #333;
-        padding: 20px;
-        border-radius: 20px 20px 0 0;
-        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.5);
-        z-index: 100;
-        min-height: auto;
-    }
-
-    .player-area-centered {
-        padding-bottom: 220px;
-    }
-}
-
-/* Desktop: Normal flow positioning */
+/* Desktop adjustments */
 @media (min-width: 1025px) {
     .controls-area {
-        padding: var(--space-xl);
-        max-width: 800px;
-        margin: 0 auto;
+        bottom: 0;
+        background: var(--bg-dark);
+        border-top: 1px solid var(--border-subtle);
     }
 
-    .betting-ui {
-        gap: var(--space-xl);
-    }
-
-    .big-btn {
+    .game-btn {
+        min-width: 160px;
+        padding: 20px 40px;
         font-size: 1.1rem;
-        padding: 18px 50px;
     }
 }
