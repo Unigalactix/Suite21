@@ -1,47 +1,40 @@
 import React from 'react';
-import { soundManager } from '../engine/SoundManager';
+import PropTypes from 'prop-types';
+import './Chip.css';
 
-const Chip = ({ value, onClick, selected }) => {
+const Chip = ({ value, onClick, selected = false }) => {
+    const styles = {
+        5: {
+            bg: '#000',
+            border: '2px solid #333',
+            text: '#666'
+        },
+        25: {
+            bg: '#000',
+            border: '2px solid #555',
+            text: '#888'
+        },
+        100: {
+            bg: '#111',
+            border: '2px solid #fff',
+            text: '#fff'
+        },
+        500: {
+            bg: 'var(--brand-gold)',
+            border: '2px solid #fbbf24',
+            text: '#000'
+        }
+    }[value] || {
+        bg: '#000',
+        border: '2px solid #333',
+        text: '#fff'
+    };
+
     const handleClick = () => {
-        soundManager.playChip();
-        // Haptic feedback
-        if (navigator.vibrate) {
+        if (typeof navigator !== 'undefined' && navigator.vibrate) {
             navigator.vibrate(10);
         }
         onClick(value);
-    }
-
-    //Metallic Gradient Chips
-    const styles = {
-        5: {
-            bg: 'radial-gradient(circle at 30% 30%, #333, #111, #000)',
-            border: '2px solid #222',
-            text: '#666',
-            shadow: '0 2px 4px rgba(0,0,0,0.5)'
-        },
-        25: {
-            bg: 'radial-gradient(circle at 30% 30%, #555, #333, #111)',
-            border: '2px solid #444',
-            text: '#888',
-            shadow: '0 2px 4px rgba(0,0,0,0.5)'
-        },
-        100: {
-            bg: 'radial-gradient(circle at 30% 30%, #777, #444, #222)',
-            border: '2px solid #666',
-            text: '#FFF',
-            shadow: '0 2px 6px rgba(0,0,0,0.6)'
-        },
-        500: {
-            bg: 'radial-gradient(circle at 30% 30%, #FFD700, #FFA500, #FF8C00)',
-            border: '3px solid #FFD700',
-            text: '#000',
-            shadow: '0 4px 12px rgba(255,215,0,0.4)'
-        }
-    }[value] || {
-        bg: 'radial-gradient(circle at 30% 30%, #444, #222, #000)',
-        border: '2px solid #333',
-        text: '#FFF',
-        shadow: '0 2px 4px rgba(0,0,0,0.5)'
     };
 
     return (
@@ -72,6 +65,12 @@ const Chip = ({ value, onClick, selected }) => {
             ₮{value}
         </div>
     );
+};
+
+Chip.propTypes = {
+    value: PropTypes.oneOf([5, 25, 100, 500]).isRequired,
+    onClick: PropTypes.func.isRequired,
+    selected: PropTypes.bool,
 };
 
 export default Chip;

@@ -1,12 +1,16 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import { soundManager } from '../engine/SoundManager';
 import './Controls.css';
 
-const Controls = ({ gameState, onHit, onStand, onDeal, onDouble, canDouble }) => {
+const Controls = ({ gameState, onHit, onStand, onDeal, onDouble, canDouble, onReset }) => {
     if (gameState === 'IDLE' || gameState === 'RESOLUTION') {
         return (
             <div className="controls-container">
-                <button className="btn-primary big-btn" onClick={onDeal}>
+                <button
+                    className="btn-primary big-btn"
+                    onClick={gameState === 'RESOLUTION' ? onReset : onDeal}
+                >
                     {gameState === 'IDLE' ? 'DEAL' : 'AGAIN'}
                 </button>
             </div>
@@ -40,6 +44,16 @@ const Controls = ({ gameState, onHit, onStand, onDeal, onDouble, canDouble }) =>
             )}
         </div>
     );
+};
+
+Controls.propTypes = {
+    gameState: PropTypes.oneOf(['IDLE', 'BETTING', 'PLAYING', 'DEALER_TURN', 'RESOLUTION']).isRequired,
+    onHit: PropTypes.func,
+    onStand: PropTypes.func,
+    onDeal: PropTypes.func,
+    onDouble: PropTypes.func,
+    canDouble: PropTypes.bool,
+    onReset: PropTypes.func,
 };
 
 export default Controls;

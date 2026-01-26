@@ -9,9 +9,8 @@ body {
     display: flex;
     justify-content: center;
     min-height: 100vh;
-    /* Prevent scroll for app-like feel on mobile */
-    overflow: hidden;
-    user-select: none;
+    /* Allow scrolling when content overflows */
+    overflow-y: auto;
 }
 
 #root {
