@@ -59,7 +59,7 @@ const AuthWrapper = () => {
 
 function App() {
     return (
-        <Router>
+        <Router basename={import.meta.env.BASE_URL}>
             <UserProvider>
                 <Suspense fallback={<div className="app-loading">Loading...</div>}>
                     <AuthWrapper />
