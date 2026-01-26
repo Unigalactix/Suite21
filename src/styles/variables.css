@@ -1,49 +1,36 @@
 :root {
-    /* Palette - Layered Depth System */
-    --bg-dark: #000000;
-    /* Pure Black - Base layer */
-    --bg-panel: #0a0a0a;
-    /* Panels */
-    --bg-elevated: #111111;
-    /* Cards/Modals */
-    --bg-surface: #1a1a1a;
-    /* Interactive elements */
-
-    --text-primary: #FFFFFF;
-    --text-secondary: #666666;
-    --text-tertiary: #333333;
-
-    /* Accent Colors for States */
-    --accent-emerald: #10b981;
-    /* WIN states */
-    --accent-ruby: #ef4444;
-    /* BUST states */
-    --brand-primary: #FFFFFF;
-    --brand-danger: #ef4444;
-    --brand-accent: #10b981;
+    --bg-dark: #000;
+    --bg-elevated: #0a0a0a;
+    --bg-surface: #111;
+    --text-primary: #FFF;
+    --text-secondary: #888;
     --brand-gold: #f59e0b;
+    --accent-emerald: #10b981;
+    --accent-ruby: #ef4444;
 
-    /* Spacing */
-    --space-sm: 8px;
-    --space-md: 16px;
-    --space-lg: 24px;
-    --space-xl: 40px;
+    /* Fonts */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
 
-    /* Typography */
-    --font-sans: 'Inter', -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    /* Spacing - Increased by 20% */
+    --space-xs: 6px;
+    --space-sm: 12px;
+    --space-md: 24px;
+    --space-lg: 36px;
+    --space-xl: 48px;
 
-    /* Borders */
-    --radius-sm: 0px;
-    --radius-md: 0px;
-    --radius-lg: 0px;
-    --radius-full: 999px;
+    /* Border Radius - Flattened */
+    --radius-none: 0px;
+    --radius-sm: 4px;
+    --radius-pill: 999px;
 
-    --border-subtle: 1px solid #333;
-    --border-highlight: 1px solid #FFF;
-
-    /* Shadows - Multi-layer for depth */
+    /* Shadows - Simplified */
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 8px rgba(0, 0, 0, 0.2), 0 8px 16px rgba(0, 0, 0, 0.1);
-    --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.4), 0 12px 24px rgba(0, 0, 0, 0.3), 0 20px 40px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.4);
+
+    /* Animation - Faster */
+    --speed-fast: 100ms;
+    --speed-base: 150ms;
+    --speed-slow: 300ms;
 }

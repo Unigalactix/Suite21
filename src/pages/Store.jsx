@@ -20,7 +20,7 @@ const Store = () => {
 
     useEffect(() => {
         loadDailyTasks();
-        const interval = setInterval(checkRefresh, 60000); // Check every minute
+        const interval = setInterval(checkRefresh, 60000);
         return () => clearInterval(interval);
     }, []);
 
@@ -32,29 +32,24 @@ const Store = () => {
             const data = JSON.parse(stored);
             const resetTime = data.resetTime;
 
-            // Check if 24 hours have passed
             if (now >= resetTime) {
-                // Reset: Pick new random tasks
                 resetDailyTasks();
             } else {
-                // Use existing tasks
                 setDailyTasks(data.tasks);
                 setCompletedToday(data.completed || []);
                 setNextRefresh(resetTime);
             }
         } else {
-            // First time: Initialize
             resetDailyTasks();
         }
     };
 
     const resetDailyTasks = () => {
-        // Pick 3 random tasks from the pool
         const shuffled = [...ALL_TASKS].sort(() => Math.random() - 0.5);
         const selected = shuffled.slice(0, 3);
 
         const now = Date.now();
-        const resetTime = now + 24 * 60 * 60 * 1000; // 24 hours from now
+        const resetTime = now + 24 * 60 * 60 * 1000;
 
         const storeData = {
             tasks: selected,
@@ -84,7 +79,6 @@ const Store = () => {
             const newCompleted = [...completedToday, taskId];
             setCompletedToday(newCompleted);
 
-            // Update localStorage
             const stored = JSON.parse(localStorage.getItem('suite21_store_data'));
             stored.completed = newCompleted;
             localStorage.setItem('suite21_store_data', JSON.stringify(stored));
@@ -107,11 +101,10 @@ const Store = () => {
     return (
         <div className="store-container">
             <header>
-                <h1>Token Store</h1>
-                <p>Complete daily trivia to earn tokens</p>
+                <h1>Earn Tokens</h1>
                 {nextRefresh && (
                     <div className="refresh-timer">
-                        🔄 Resets in {getTimeRemaining()}
+                        🔄 {getTimeRemaining()}
                     </div>
                 )}
             </header>
@@ -122,7 +115,7 @@ const Store = () => {
                     return (
                         <div key={task.id} className={`task-card ${isCompleted ? 'done' : ''}`}>
                             <div className="task-header">
-                                <span>DAILY TRIVIA</span>
+                                <span>TRIVIA</span>
                                 <span className="reward-badge">+₮{task.reward}</span>
                             </div>
                             <h3>{task.q}</h3>
@@ -138,28 +131,10 @@ const Store = () => {
                                     </button>
                                 ))}
                             </div>
-                            {isCompleted && <div className="completed-badge">✓ Completed</div>}
+                            {isCompleted && <div className="completed-badge">✓ Done</div>}
                         </div>
                     );
                 })}
-            </div>
-
-            <div className="iap-section">
-                <h3>Buy Tokens (Simulated)</h3>
-                <div className="iap-grid">
-                    <button className="iap-btn" onClick={() => updateBankroll(1000)}>
-                        <div className="amount">₮1,000</div>
-                        <div className="price">$0.99</div>
-                    </button>
-                    <button className="iap-btn" onClick={() => updateBankroll(5000)}>
-                        <div className="amount">₮5,000</div>
-                        <div className="price">$4.99</div>
-                    </button>
-                    <button className="iap-btn" onClick={() => updateBankroll(10000)}>
-                        <div className="amount">₮10,000</div>
-                        <div className="price">$9.99</div>
-                    </button>
-                </div>
             </div>
         </div>
     );

@@ -64,9 +64,8 @@ const Chip = ({ value, onClick, selected }) => {
                 cursor: 'pointer',
                 transform: selected ? 'translateY(-10px) scale(1.1)' : 'scale(1)',
                 marginBottom: selected ? '10px' : '0',
-                transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
-                boxShadow: styles.shadow,
-                textShadow: value === 500 ? 'none' : '0 1px 2px rgba(0,0,0,0.8)',
+                transition: 'all var(--speed-base) cubic-bezier(0.4, 0, 0.2, 1)',
+                textShadow: value === 500 ? 'none' : '0 1px 1px rgba(0,0,0,0.5)',
                 willChange: 'transform',
             }}
         >
