@@ -1,41 +1,38 @@
 :root {
-    /* Palette - Dark Mode Fintech */
-    --bg-dark: #121212;
-    --bg-panel: #1A1C20;
-    --bg-elevation-1: #25282D;
-    --bg-elevation-2: #30343A;
+    /* Palette - Ultra Minimalist / Offsuit Style */
+    --bg-dark: #000000;
+    /* Pure Black */
+    --bg-panel: #000000;
 
     --text-primary: #FFFFFF;
-    --text-secondary: rgba(255, 255, 255, 0.7);
-    --text-tertiary: rgba(255, 255, 255, 0.4);
+    --text-secondary: #666666;
+    --text-tertiary: #333333;
 
-    --brand-primary: #4CAF50;
-    /* Success/Go */
-    --brand-danger: #FF4444;
-    /* Error/Hearts/Diamonds */
-    --brand-warning: #FFC107;
-    /* Action needed */
-    --brand-accent: #2196F3;
-    /* Info/Blue */
-    --brand-gold: #FFD700;
-    /* Blackjack/Premium */
+    /* Function over Form */
+    --brand-primary: #FFFFFF;
+    /* Actions are White */
+    --brand-danger: #FFFFFF;
+    /* Red is distracting, use White or Symbols */
+    --brand-accent: #FFFFFF;
+    --brand-gold: #FFFFFF;
 
     /* Spacing */
-    --space-xs: 4px;
     --space-sm: 8px;
     --space-md: 16px;
     --space-lg: 24px;
-    --space-xl: 32px;
+    --space-xl: 40px;
 
     /* Typography */
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-mono: 'JetBrains Mono', 'Roboto Mono', monospace;
+    --font-sans: 'Inter', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
 
-    /* Borders */
-    --radius-sm: 4px;
-    --radius-md: 8px;
-    --radius-lg: 16px;
-    --radius-full: 9999px;
+    /* Borders - Thin Lines */
+    --radius-sm: 0px;
+    --radius-md: 0px;
+    /* Sharp corners */
+    --radius-lg: 0px;
+    --radius-full: 999px;
 
-    --border-subtle: 1px solid rgba(255, 255, 255, 0.1);
+    --border-subtle: 1px solid #333;
+    --border-highlight: 1px solid #FFF;
 }

@@ -1,0 +1,62 @@
+.lobby-container {
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.lobby-header {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.lobby-header h1 {
+    font-size: 2rem;
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+.lobby-header p {
+    color: #666;
+    margin-top: 5px;
+}
+
+.tables-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.table-card {
+    background: #111;
+    border: 1px solid #222;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 4px;
+    /* Slight round logic */
+    text-decoration: none;
+    color: white;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.table-card:hover {
+    transform: scale(1.02);
+    border-color: #444;
+}
+
+.table-info h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.1rem;
+}
+
+.table-meta {
+    font-size: 0.8rem;
+    color: #666;
+    font-family: var(--font-mono);
+}
+
+.join-arrow {
+    font-size: 1.5rem;
+    color: #444;
+}

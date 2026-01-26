@@ -1,4 +1,5 @@
 import React from 'react';
+import { soundManager } from '../engine/SoundManager';
 import './Controls.css';
 
 const Controls = ({ gameState, onHit, onStand, onDeal }) => {
@@ -12,13 +13,21 @@ const Controls = ({ gameState, onHit, onStand, onDeal }) => {
         );
     }
 
+    const handleClick = (action) => {
+        // Assuming soundManager is globally available or imported
+        if (typeof soundManager !== 'undefined' && soundManager.playClick) {
+            soundManager.playClick();
+        }
+        action();
+    }
+
     return (
         <div className="controls-container">
             {/* Smart Actions */}
-            <button className="btn-action btn-hit" onClick={onHit}>
+            <button className="btn-action btn-hit" onClick={() => handleClick(onHit)}>
                 <span>HIT</span>
             </button>
-            <button className="btn-action btn-stand" onClick={onStand}>
+            <button className="btn-action btn-stand" onClick={() => handleClick(onStand)}>
                 <span>STAND</span>
             </button>
         </div>

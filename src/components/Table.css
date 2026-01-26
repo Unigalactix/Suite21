@@ -1,9 +1,11 @@
 .table-container {
     display: flex;
     flex-direction: column;
-    height: 100%;
+    height: 100vh;
     width: 100%;
-    padding-bottom: env(safe-area-inset-bottom);
+    background-color: #000;
+    color: #FFF;
+    font-family: var(--font-sans);
 }
 
 .table-header {
@@ -11,22 +13,153 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--brand-gold);
-    font-weight: bold;
-    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    border-bottom: 1px solid #111;
 }
 
 .dealer-zone {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding-top: var(--space-xl);
-}
-
-.player-zone {
-    flex: 1;
+    flex: 0 0 180px;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding-top: 20px;
+}
+
+/* Middle Layout */
+.seats-row {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    /* Centered player focus */
+    align-items: center;
+    gap: 20px;
+    position: relative;
+}
+
+.seat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: opacity 0.3s;
+}
+
+/* Bots fade into background */
+.bot-seat {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%) scale(0.6);
+    opacity: 0.3;
+}
+
+.bot-seat:first-child {
+    left: 20px;
+}
+
+.bot-seat:last-child {
+    right: 20px;
+}
+
+
+.player-seat-main {
+    z-index: 10;
+    transform: scale(1.0);
+    /* True size */
+}
+
+/* Minimal Stats */
+.player-stats {
+    margin-top: 20px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.bankroll,
+.current-bet {
+    color: #888;
+}
+
+.player-stats .bankroll span,
+.player-stats .current-bet span {
+    color: #FFF;
+}
+
+/* Controls - Floating Island at bottom */
+.controls-area {
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 40px;
+    background: linear-gradient(to top, #000 80%, transparent);
+}
+
+.betting-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.chips-row {
+    display: flex;
+    gap: 12px;
+}
+
+.bet-actions {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+/* Typography Buttons */
+.btn-text {
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+.btn-text:hover {
+    color: #FFF;
+}
+
+.big-btn {
+    background: #FFF;
+    color: #000;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 16px 40px;
+    border-radius: 99px;
+    /* Pill */
+    border: none;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: transform 0.1s;
+}
+
+.big-btn:disabled {
+    opacity: 0.3;
+}
+
+.big-btn:active {
+    transform: scale(0.98);
+}
+
+.change-name-btn {
+    font-size: 0.7rem;
+    color: #333;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.change-name-btn:hover {
+    color: #666;
 }

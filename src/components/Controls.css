@@ -1,50 +1,88 @@
 .controls-container {
     display: flex;
     justify-content: center;
-    gap: var(--space-md);
-    padding: var(--space-lg);
+    align-items: center;
+    gap: var(--space-xl);
+    padding: var(--space-xl);
     margin-top: auto;
-    /* Push to bottom */
+    margin-bottom: var(--space-lg);
 }
 
+/* The Primary Deal/Rebet Button - Pill Shape */
 .big-btn {
-    width: 200px;
-    height: 60px;
+    min-width: 200px;
+    height: 56px;
     background: var(--brand-primary);
     color: #000;
-    font-weight: 800;
-    font-size: 1.2rem;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
     border: none;
     border-radius: var(--radius-full);
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
-    transition: transform 0.1s;
+    box-shadow: 0 0 20px rgba(76, 237, 167, 0.2);
+    /* Soft glow */
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+}
+
+.big-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 30px rgba(76, 237, 167, 0.4);
 }
 
 .big-btn:active {
-    transform: scale(0.95);
+    transform: scale(0.96);
 }
 
+/* Action Buttons (Hit/Stand) - Outline & Glass */
 .btn-action {
-    width: 80px;
-    height: 80px;
+    width: 72px;
+    height: 72px;
     border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.1);
-    background: var(--bg-elevation-2);
-    color: white;
-    font-weight: bold;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+    /* subtle glass */
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
     cursor: pointer;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(10px);
 }
 
+.btn-action span {
+    margin-top: 4px;
+}
+
+/* Hit - Positive Action */
 .btn-hit {
-    background: var(--brand-primary);
-    color: black;
+    border-color: rgba(76, 237, 167, 0.3);
+    color: var(--brand-primary);
 }
 
+.btn-hit:hover {
+    background: rgba(76, 237, 167, 0.1);
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 15px rgba(76, 237, 167, 0.1);
+    transform: scale(1.05);
+}
+
+/* Stand - Stop Action */
 .btn-stand {
-    background: var(--brand-danger);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: var(--brand-danger);
+}
+
+.btn-stand:hover {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: var(--brand-danger);
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.1);
+    transform: scale(1.05);
 }
