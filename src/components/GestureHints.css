@@ -1,0 +1,76 @@
+.gesture-hints {
+    position: fixed;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    pointer-events: none;
+    z-index: 999;
+    animation: fadeInOut 5s ease;
+}
+
+@keyframes fadeInOut {
+
+    0%,
+    100% {
+        opacity: 0;
+    }
+
+    10%,
+    90% {
+        opacity: 1;
+    }
+}
+
+.hint {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    border: 1px solid #333;
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    color: #888;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.hint-left {
+    animation: slideLeft 2s ease-in-out infinite;
+}
+
+.hint-right {
+    animation: slideRight 2s ease-in-out infinite;
+}
+
+@keyframes slideLeft {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(-10px);
+    }
+}
+
+@keyframes slideRight {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(10px);
+    }
+}
+
+/* Hide on desktop */
+@media (min-width: 768px) {
+    .gesture-hints {
+        display: none;
+    }
+}

@@ -7,6 +7,7 @@ import Controls from './Controls';
 import Chip from './Chip';
 import GameResultOverlay from './GameResultOverlay';
 import HelpModal from './HelpModal';
+import GestureHints from './GestureHints';
 import './Table.css';
 
 const Table = ({ minBet = 5 }) => {

@@ -255,3 +255,53 @@
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+/* Stats Tabs */
+.stats-tabs {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+    border-bottom: 1px solid #222;
+}
+
+.tab {
+    background: none;
+    border: none;
+    color: #666;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all var(--speed-fast);
+}
+
+.tab.active {
+    color: #fff;
+    border-bottom-color: #fff;
+}
+
+.streak-badge {
+    text-align: center;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid var(--accent-emerald);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    margin: 15px 0;
+    font-weight: 600;
+    color: var(--accent-emerald);
+}
+
+/* Mobile Bottom Sheet */
+@media (max-width: 500px) {
+    .controls-container {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--bg-elevated);
+        border-top: 1px solid #333;
+        padding: 20px;
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.5);
+        z-index: 100;
+    }
+}

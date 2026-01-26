@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useUser } from '../context/UserContext';
-import { supabase } from '../supabaseClient';
+import { supabase, getHandHistory, getTodayStats } from '../supabaseClient';
 import Heatmap from '../components/Heatmap';
 import './Profile.css';
 
@@ -123,6 +123,30 @@ const ProfileEditModal = ({ user, onClose, onSave }) => {
 const Profile = () => {
     const { user, updateUser } = useUser();
     const [showEditModal, setShowEditModal] = useState(false);
+    const [tab, setTab] = useState('all-time'); // 'all-time' or 'today'
+    const [todayStats, setTodayStats] = useState(null);
+    const [handHistory, setHandHistory] = useState([]);
+
+    useEffect(() => {
+        if (user) {
+            loadStats();
+            loadHistory();
+        }
+    }, [user, tab]);
+
+    const loadStats = async () => {
+        if (tab === 'today' && user) {
+            const stats = await getTodayStats(user.player_id);
+            setTodayStats(stats);
+        }
+    };
+
+    const loadHistory = async () => {
+        if (user) {
+            const history = await getHandHistory(user.player_id, 10);
+            setHandHistory(history);
+        }
+    };
 
     const handleSaveProfile = async (updates) => {
         if (!user || !supabase) return false;
@@ -167,6 +191,62 @@ const Profile = () => {
                     ✏️ Edit Profile
                 </button>
             </div>
+
+            {/* Stats Tabs */}
+            <div className="stats-tabs">
+                <button
+                    className={`tab ${tab === 'all-time' ? 'active' : ''}`}
+                    onClick={() => setTab('all-time')}
+                >
+                    All Time
+                </button>
+                <button
+                    className={`tab ${tab === 'today' ? 'active' : ''}`}
+                    onClick={() => setTab('today')}
+                >
+                    Today
+                </button>
+            </div>
+
+            {tab === 'all-time' ? (
+                <div className="stats-grid">
+                    <div className="stat-box">
+                        <label>Bankroll</label>
+                        <div className="val">₮{user.bankroll || 0}</div>
+                    </div>
+                    <div className="stat-box">
+                        <label>Games</label>
+                        <div className="val">{user.games_played || 0}</div>
+                    </div>
+                    <div className="stat-box">
+                        <label>Win Rate</label>
+                        <div className="val">{user.games_played > 0 ? Math.round((user.games_won / user.games_played) * 100) : 0}%</div>
+                    </div>
+                </div>
+            ) : (
+                <div className="stats-grid">
+                    <div className="stat-box">
+                        <label>Hands</label>
+                        <div className="val">{todayStats?.handsPlayed || 0}</div>
+                    </div>
+                    <div className="stat-box">
+                        <label>Win Rate</label>
+                        <div className="val">{todayStats?.winRate || 0}%</div>
+                    </div>
+                    <div className="stat-box">
+                        <label>Net</label>
+                        <div className="val" style={{ color: todayStats?.netProfit >= 0 ? 'var(--accent-emerald)' : 'var(--accent-ruby)' }}>
+                            {todayStats?.netProfit >= 0 ? '+' : ''}₮{todayStats?.netProfit || 0}
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {todayStats?.currentStreak > 3 && tab === 'today' && (
+                <div className="streak-badge">
+                    🔥 {todayStats.currentStreak} Win Streak
+                </div>
+            )}
 
             <div className="stats-grid">
                 <div className="stat-box">
