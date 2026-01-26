@@ -1,307 +1,184 @@
-.profile-container {
-    padding: 30px 20px;
-    max-width: 500px;
-    margin: 0 auto;
+.profile-page {
+    padding: var(--space-lg);
+    padding-bottom: 100px;
+}
+
+/* Profile Header */
+.profile-header {
     text-align: center;
+    padding: var(--space-xl) 0;
 }
 
-.avatar-large {
-    font-size: 4rem;
-    margin-bottom: 10px;
-    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
-    animation: gentleGlow 3s ease-in-out infinite;
+.profile-avatar {
+    position: relative;
+    display: inline-block;
+    margin-bottom: var(--space-md);
 }
 
-@keyframes gentleGlow {
-
-    0%,
-    100% {
-        filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.2));
-    }
-
-    50% {
-        filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.4));
-    }
-}
-
-.profile-header h2 {
-    margin: 0;
-    font-size: 1.5rem;
-}
-
-.uid {
-    color: #444;
-    font-size: 0.8rem;
-    margin-top: 5px;
-    font-family: var(--font-mono);
-}
-
-.stats-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 10px;
-    margin: 30px 0;
-}
-
-.stat-box {
-    background: #111;
-    padding: 15px 5px;
-    border: 1px solid #222;
-}
-
-.stat-box label {
-    display: block;
-    color: #666;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    margin-bottom: 5px;
-}
-
-.stat-box .val {
-    font-size: 1.1rem;
-    font-weight: bold;
-    color: #FFF;
-}
-
-.history-section h3 {
-    text-align: left;
-    font-size: 0.9rem;
-    color: #666;
-    border-bottom: 1px solid #222;
-    padding-bottom: 10px;
-    margin-bottom: 10px;
-}
-
-.history-item {
-    display: flex;
-    align-items: center;
-    padding: 12px 0;
-    border-bottom: 1px solid #111;
-}
-
-.result-badge {
-    width: 30px;
-    height: 30px;
+.avatar-circle {
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
-    background: #222;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    font-size: 0.8rem;
-    margin-right: 15px;
-}
-
-.history-item.win .result-badge {
-    color: #4CEDA7;
-    background: rgba(76, 237, 167, 0.1);
-}
-
-.history-item.loss .result-badge {
-    color: #888;
-}
-
-.hand-details {
-    flex: 1;
-    text-align: left;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: #AAA;
-}
-
-.net-amt {
-    font-weight: bold;
-}
-
-.history-item.win .net-amt {
-    color: #FFF;
-}
-
-.history-item.loss .net-amt {
-    color: #666;
-}
-
-/* Edit Profile Button */
-.edit-profile-btn {
-    margin-top: 15px;
-    background: var(--bg-elevated);
-    border: 1px solid #333;
-    color: #fff;
-    padding: 10px 20px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition: all 0.2s;
-    font-weight: 500;
-}
-
-.edit-profile-btn:hover {
-    border-color: #666;
     background: var(--bg-surface);
-}
-
-/* Edit Modal */
-.modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.8);
-    backdrop-filter: blur(8px);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1000;
+    font-size: 2.5rem;
 }
 
-.edit-modal {
-    background: var(--bg-elevated);
-    padding: 30px;
-    border-radius: 12px;
-    border: 1px solid #333;
-    width: 90%;
-    max-width: 400px;
-    box-shadow: var(--shadow-lg);
+.status-indicator {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 16px;
+    height: 16px;
+    background: var(--accent-green);
+    border: 2px solid var(--bg-dark);
+    border-radius: 50%;
 }
 
-.edit-modal h2 {
-    margin: 0 0 20px 0;
+.profile-name {
     font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
 }
 
-.form-group {
-    margin-bottom: 20px;
-}
-
-.form-group label {
-    display: block;
-    color: #888;
-    font-size: 0.85rem;
-    margin-bottom: 8px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.profile-input {
-    width: 100%;
-    padding: 12px;
-    background: #000;
-    border: 1px solid #333;
-    border-radius: 6px;
-    color: #fff;
-    font-size: 1rem;
-    outline: none;
-}
-
-.profile-input:focus {
-    border-color: #666;
-}
-
-.avatar-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
-}
-
-.avatar-option {
-    font-size: 2rem;
-    padding: 10px;
-    background: #000;
-    border: 2px solid #222;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-
-.avatar-option:hover {
-    border-color: #444;
-    transform: scale(1.1);
-}
-
-.avatar-option.selected {
-    border-color: #fff;
-    background: #111;
-}
-
-.modal-actions {
+/* Stats Cards */
+.stats-cards {
     display: flex;
-    gap: 10px;
-    margin-top: 25px;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+    overflow-x: auto;
+    padding-bottom: var(--space-sm);
 }
 
-.btn-cancel,
-.btn-save {
+.stat-card {
     flex: 1;
-    padding: 12px;
-    border-radius: 6px;
-    font-weight: 600;
-    cursor: pointer;
-    border: none;
+    min-width: 100px;
+    background: var(--bg-elevated);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    text-align: center;
+    position: relative;
+}
+
+.stat-icon {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-xs);
+}
+
+.stat-value {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+}
+
+.stat-arrow {
+    position: absolute;
+    top: var(--space-sm);
+    right: var(--space-sm);
+    color: var(--text-secondary);
     font-size: 0.9rem;
 }
 
-.btn-cancel {
-    background: #222;
-    color: #888;
-}
-
-.btn-save {
-    background: #fff;
-    color: #000;
-}
-
-.btn-save:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-/* Stats Tabs */
-.stats-tabs {
-    display: flex;
-    gap: 10px;
-    margin: 20px 0;
-    border-bottom: 1px solid #222;
-}
-
-.tab {
-    background: none;
+/* Add Friends Button */
+.btn-add-friends {
+    width: 100%;
+    background: var(--card-white);
     border: none;
-    color: #666;
-    padding: 10px 20px;
+    color: #000;
+    font-weight: 700;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-xl);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
     cursor: pointer;
-    border-bottom: 2px solid transparent;
-    transition: all var(--speed-fast);
 }
 
-.tab.active {
-    color: #fff;
-    border-bottom-color: #fff;
+/* Statistics Section */
+.section-statistics {
+    margin-bottom: var(--space-xl);
 }
 
-.streak-badge {
-    text-align: center;
-    background: rgba(16, 185, 129, 0.1);
-    border: 1px solid var(--accent-emerald);
-    border-radius: var(--radius-sm);
-    padding: 12px;
-    margin: 15px 0;
+.section-title {
+    font-size: 1.1rem;
     font-weight: 600;
-    color: var(--accent-emerald);
+    color: var(--text-primary);
+    margin-bottom: var(--space-lg);
 }
 
-/* Mobile Bottom Sheet */
-@media (max-width: 500px) {
-    .controls-container {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        background: var(--bg-elevated);
-        border-top: 1px solid #333;
-        padding: 20px;
-        border-radius: 20px 20px 0 0;
-        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.5);
-        z-index: 100;
-    }
+/* Style Diamond Chart */
+.style-chart {
+    position: relative;
+    height: 300px;
+    margin-bottom: var(--space-xl);
+}
+
+.chart-center {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.chart-label {
+    position: absolute;
+    text-align: center;
+}
+
+.chart-label-top {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.chart-label-right {
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.chart-label-bottom {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.chart-label-left {
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.label-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+}
+
+.label-subtitle {
+    font-size: 0.75rem;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.label-value {
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+}
+
+/* Circular Stats */
+.circular-stats {
+    display: flex;
+    gap: var(--space-xl);
+    justify-content: center;
 }

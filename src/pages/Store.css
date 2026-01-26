@@ -1,150 +1,114 @@
-.store-container {
-    padding: 20px;
-    max-width: 600px;
-    margin: 0 auto;
+.store-page {
+    padding: var(--space-lg);
+    padding-bottom: 100px;
 }
 
-header {
-    text-align: center;
-    margin-bottom: 30px;
+/* Daily Rewards */
+.daily-rewards-section {
+    margin-bottom: var(--space-xl);
 }
 
-header h1 {
-    font-size: 2rem;
-    margin: 0;
-}
-
-header p {
-    color: #666;
-    margin-top: 5px;
-}
-
-.refresh-timer {
-    margin-top: 15px;
-    padding: 10px 15px;
+.reward-banner {
     background: var(--bg-elevated);
-    border: 1px solid #333;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    color: #888;
-    display: inline-block;
-}
-
-.tasks-list {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    margin-bottom: 40px;
-}
-
-.task-card {
-    background: #111;
-    border: 1px solid #333;
-    padding: 20px;
-    border-radius: 8px;
-    transition: all 0.3s;
-}
-
-.task-card.done {
-    opacity: 0.6;
-    border-color: var(--accent-emerald);
-}
-
-.task-header {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.7rem;
-    color: #666;
-    margin-bottom: 10px;
-    font-weight: bold;
-}
-
-.reward-badge {
-    color: var(--brand-gold);
-}
-
-.options-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 10px;
-    margin-top: 15px;
-}
-
-.options-grid button {
-    background: #000;
-    border: 1px solid #444;
-    color: #BBB;
-    padding: 10px;
-    cursor: pointer;
-    font-size: 0.8rem;
-    border-radius: 4px;
-    transition: all 0.2s;
-}
-
-.options-grid button:hover:not(:disabled) {
-    background: #222;
-    border-color: #fff;
-}
-
-.options-grid button:disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
-}
-
-.options-grid button.correct {
-    border-color: var(--accent-emerald);
-    background: rgba(16, 185, 129, 0.1);
-}
-
-.completed-badge {
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
     text-align: center;
-    color: var(--accent-emerald);
-    font-weight: 600;
-    font-size: 0.9rem;
-    margin-top: 10px;
 }
 
-.iap-section h3 {
-    border-top: 1px solid #222;
-    padding-top: 20px;
-    margin-bottom: 20px;
-    color: #666;
-    font-size: 0.9rem;
-}
-
-.iap-grid {
+.banner-icons {
     display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
 }
 
-.iap-btn {
-    flex: 1;
-    min-width: 120px;
-    background: #0a0a0a;
-    border: 1px solid #222;
-    padding: 15px;
+.reward-day {
+    width: 48px;
+    height: 48px;
+    background: var(--bg-surface);
+    border-radius: var(--radius-md);
     display: flex;
-    flex-direction: column;
     align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.reward-day.locked {
+    opacity: 0.3;
+}
+
+.banner-text {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Store Section */
+.store-section {
+    margin-bottom: var(--space-xl);
+}
+
+.section-header {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-md);
+}
+
+/* Items Grid */
+.items-grid {
+    display: grid;
+    gap: var(--space-md);
+}
+
+.chests-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.chips-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.store-item {
+    background: var(--bg-elevated);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    text-align: center;
+    position: relative;
     cursor: pointer;
-    border-radius: 6px;
-    transition: all 0.2s;
+    transition: all var(--speed-fast);
 }
 
-.iap-btn:hover {
-    border-color: #444;
-    background: #111;
+.store-item:active {
+    transform: scale(0.95);
 }
 
-.amount {
-    color: var(--brand-gold);
-    font-weight: bold;
-    font-size: 1.2rem;
-    margin-bottom: 5px;
+.item-icon {
+    margin-bottom: var(--space-sm);
 }
 
-.iap-btn .price {
-    color: #666;
+.item-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
     font-size: 0.9rem;
+}
+
+.item-amount {
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    font-size: 1.1rem;
+}
+
+.item-price {
+    font-size: 0.85rem;
+    color: var(--accent-green);
+    font-weight: 600;
+}
+
+.item-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 1rem;
 }
