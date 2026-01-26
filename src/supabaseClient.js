@@ -430,3 +430,98 @@ export const subscribeToRoom = (roomId, callback) => {
         .subscribe();
 };
 
+// ===== HAND HISTORY =====
+export const saveHandHistory = async (playerId, betAmount, playerHand, dealerHand, result, payout) => {
+    if (!supabase) return false;
+
+    try {
+        const { error } = await supabase
+            .from('game_history')
+            .insert({
+                player_id: playerId,
+                bet: betAmount,
+                player_hand: JSON.stringify(playerHand),
+                dealer_hand: JSON.stringify(dealerHand),
+                result: result,
+                payout: payout
+            });
+
+        return !error;
+    } catch (err) {
+        console.error('Save hand history error:', err);
+        return false;
+    }
+};
+
+export const getHandHistory = async (playerId, limit = 10) => {
+    if (!supabase) return [];
+
+    try {
+        const { data, error } = await supabase
+            .from('game_history')
+            .select('*')
+            .eq('player_id', playerId)
+            .order('created_at', { ascending: false })
+            .limit(limit);
+
+        if (error) throw error;
+        return data || [];
+    } catch (err) {
+        console.error('Get hand history error:', err);
+        return [];
+    }
+};
+
+export const getTodayStats = async (playerId) => {
+    if (!supabase) return null;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    try {
+        const { data, error } = await supabase
+            .from('game_history')
+            .select('*')
+            .eq('player_id', playerId)
+            .gte('created_at', today.toISOString());
+
+        if (error) throw error;
+
+        const handsPlayed = data.length;
+        const wins = data.filter(h => h.result === 'WIN' || h.result === 'BLACKJACK').length;
+        const totalPayout = data.reduce((sum, h) => sum + h.payout, 0);
+        const totalBet = data.reduce((sum, h) => sum + h.bet, 0);
+        const netProfit = totalPayout - totalBet;
+
+        let currentStreak = 0;
+        let bestStreak = 0;
+        let tempStreak = 0;
+
+        for (let i = 0; i < data.length; i++) {
+            if (data[i].result === 'WIN' || data[i].result === 'BLACKJACK') {
+                tempStreak++;
+                bestStreak = Math.max(bestStreak, tempStreak);
+            } else if (data[i].result === 'LOSE' || data[i].result === 'BUST') {
+                tempStreak = 0;
+            }
+        }
+
+        if (data.length > 0 && (data[0].result === 'WIN' || data[0].result === 'BLACKJACK')) {
+            currentStreak = tempStreak;
+        }
+
+        return {
+            handsPlayed,
+            wins,
+            winRate: handsPlayed > 0 ? Math.round((wins / handsPlayed) * 100) : 0,
+            netProfit,
+            currentStreak,
+            bestStreak
+        };
+    } catch (err) {
+        console.error('Get today stats error:', err);
+        return null;
+    }
+};
+
+
