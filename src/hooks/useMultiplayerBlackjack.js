@@ -15,6 +15,7 @@ export const useMultiplayerBlackjack = (roomId, players, currentUserId) => {
     const [playerHands, setPlayerHands] = useState({});
     const [currentTurnPlayerId, setCurrentTurnPlayerId] = useState(null);
     const [message, setMessage] = useState('Waiting for host to start...');
+    const [connectionStatus, setConnectionStatus] = useState('connecting'); // connecting, live, error
 
     // Initialize player hands
     useEffect(() => {
@@ -34,7 +35,10 @@ export const useMultiplayerBlackjack = (roomId, players, currentUserId) => {
 
     // Subscribe to real-time game state updates
     useEffect(() => {
-        if (!roomId || !supabase) return;
+        if (!roomId || !supabase) {
+            setConnectionStatus('error');
+            return;
+        }
 
         const channel = supabase.channel(`game:${roomId}`)
             .on('broadcast', { event: 'game_action' }, (payload) => {
@@ -47,13 +51,16 @@ export const useMultiplayerBlackjack = (roomId, players, currentUserId) => {
             .subscribe((status) => {
                 if (status === 'SUBSCRIBED') {
                     console.log('Connected to game room');
+                    setConnectionStatus('live');
                 } else if (status === 'CHANNEL_ERROR') {
                     console.error('Failed to connect to game room');
+                    setConnectionStatus('error');
                     setMessage('Connection error. Please refresh.');
                 }
             });
 
         return () => {
+            setConnectionStatus('connecting');
             channel.unsubscribe();
         };
     }, [roomId]);
@@ -320,6 +327,7 @@ export const useMultiplayerBlackjack = (roomId, players, currentUserId) => {
         currentTurnPlayerId,
         message,
         isMyTurn: currentTurnPlayerId === currentUserId,
+        connectionStatus,
         actions: {
             startGame,
             hit,

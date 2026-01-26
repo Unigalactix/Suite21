@@ -1,3 +1,5 @@
+import React from 'react';
+
 // Settings Manager - Persistent user preferences
 class SettingsManager {
     constructor() {
@@ -6,6 +8,7 @@ class SettingsManager {
             sound: true,
             vibration: true,
             theme: 'dark',
+            hasSeenGuidedHand: false,
         };
         this.settings = this.load();
     }

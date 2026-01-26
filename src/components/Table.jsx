@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useDrag } from '@use-gesture/react';
 import { useUser } from '../context/UserContext';
 import { useBlackjack } from '../hooks/useBlackjack';
+import { useSettings } from '../utils/settingsManager';
 import { soundManager } from '../utils/soundManager';
 import Hand from './Hand';
 import Controls from './Controls';
@@ -12,7 +14,11 @@ import GestureHints from './GestureHints';
 import './Table.css';
 
 const Table = ({ minBet = 5 }) => {
+    const navigate = useNavigate();
+    const { minBet: minBetParam } = useParams();
+    const resolvedMinBet = Number(minBetParam) || minBet;
     const { user, updateBankroll } = useUser();
+    const { settings, updateSetting } = useSettings();
     const [showHelp, setShowHelp] = useState(false);
     const [gameResult, setGameResult] = useState(null);
     const {
@@ -22,10 +28,14 @@ const Table = ({ minBet = 5 }) => {
         dealerScore,
         message,
         stats,
+        strategyHint,
+        roundHistory,
+        latestAchievement,
         actions
-    } = useBlackjack(user, updateBankroll);
+    } = useBlackjack(user, updateBankroll, resolvedMinBet);
 
     const accuracy = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 100;
+    const [showGuidedHand, setShowGuidedHand] = useState(!settings?.hasSeenGuidedHand);
 
     // Detect game end and show result overlay
     useEffect(() => {
@@ -94,13 +104,27 @@ const Table = ({ minBet = 5 }) => {
         return () => window.removeEventListener('keydown', handleKeyPress);
     }, [gameState, actions]);
 
+    useEffect(() => {
+        if (showGuidedHand && gameState === 'PLAYING') {
+            updateSetting('hasSeenGuidedHand', true);
+            setShowGuidedHand(false);
+        }
+    }, [showGuidedHand, gameState, updateSetting]);
+
     return (
         <div className="table-container" {...bind()}>
+            <div className="table-top-bar">
+                <button
+                    className="leave-table-btn"
+                    onClick={() => navigate('/')}
+                >
+                    Leave table
+                </button>
+            </div>
             <div className="table-header">
                 <div style={{ position: 'absolute', left: 20, fontSize: '0.8rem', color: '#666' }}>
                     ACCURACY: <span style={{ color: accuracy > 90 ? '#4CEDA7' : '#FFF' }}>{accuracy}%</span>
                 </div>
-                <div className="message-area">{message}</div>
                 <button
                     className="help-btn"
                     onClick={() => setShowHelp(true)}
@@ -119,6 +143,16 @@ const Table = ({ minBet = 5 }) => {
                     isDealer
                 />
             </div>
+
+            {/* Center Message Banner */}
+            {message && (
+                <div className="table-message-banner">
+                    {message}
+                    {gameState === 'PLAYING' && strategyHint && (
+                        <span className="table-message-hint"> · {strategyHint}</span>
+                    )}
+                </div>
+            )}
 
             {/* Player Seat - Centered (No Bots) */}
             <div className="player-area-centered">
@@ -142,6 +176,9 @@ const Table = ({ minBet = 5 }) => {
                         <div className="bankroll">TOKENS: ₮{playerSeat.bankroll}</div>
                         <div className="current-bet">WAGER: ₮{playerSeat.bet}</div>
                     </div>
+                    {gameState === 'PLAYING' && strategyHint && (
+                        <div className="strategy-hint-inline">{strategyHint} (H = Hit, S = Stand)</div>
+                    )}
                 </div>
             </div>
 
@@ -173,11 +210,31 @@ const Table = ({ minBet = 5 }) => {
                 )}
 
                 {gameState === 'RESOLUTION' && (
-                    <button className="big-btn" style={{ marginTop: '20px' }} onClick={() => actions.resetRound()}>
+                    <button className="big-btn" onClick={() => actions.resetRound()}>
                         NEW HAND
                     </button>
                 )}
             </div>
+
+            {/* Round History Drawer */}
+            {roundHistory && roundHistory.length > 0 && (
+                <div className="round-history-drawer">
+                    <div className="round-history-header">Recent Hands</div>
+                    <div className="round-history-list">
+                        {roundHistory.map((h) => (
+                            <div key={h.id} className="round-history-item">
+                                <span className={`result-tag result-${h.result.toLowerCase()}`}>{h.result}</span>
+                                <span className="round-meta">Bet ₮{h.bet}</span>
+                                {typeof h.delta === 'number' && (
+                                    <span className="round-delta">
+                                        {h.delta > 0 ? `+₮${h.delta}` : h.delta < 0 ? `-₮${Math.abs(h.delta)}` : '₮0'}
+                                    </span>
+                                )}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
 
             {/* Help Modal */}
             {showHelp && <HelpModal onClose={() => setShowHelp(false)} />}
@@ -191,6 +248,25 @@ const Table = ({ minBet = 5 }) => {
                     result={gameResult}
                     onClose={() => setGameResult(null)}
                 />
+            )}
+
+            {/* Guided Hand Overlay */}
+            {showGuidedHand && gameState === 'BETTING' && (
+                <div className="guided-hand-overlay">
+                    <div className="guided-hand-card">
+                        <div className="guided-title">Try your first hand</div>
+                        <div className="guided-body">Place a bet, then use HIT (H) and STAND (S). We9ll show basic strategy tips as you play.</div>
+                        <button className="big-btn" onClick={() => setShowGuidedHand(false)}>Got it</button>
+                    </div>
+                </div>
+            )}
+
+            {/* Achievement Toast */}
+            {latestAchievement && (
+                <div className="achievement-toast">
+                    <div className="achievement-title">{latestAchievement.title}</div>
+                    <div className="achievement-desc">{latestAchievement.description}</div>
+                </div>
             )}
         </div>
     );

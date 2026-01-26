@@ -1,21 +1,24 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import React, { Suspense } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { UserProvider, useUser } from './context/UserContext';
 import NavBar from './components/NavBar';
 import ProfileModal from './components/ProfileModal';
 import Table from './components/Table';
-import Lobby from './pages/Lobby';
-import Store from './pages/Store';
-import Profile from './pages/Profile';
-import Friends from './pages/Friends';
-import Rooms from './pages/Rooms';
-import Settings from './pages/Settings';
+const Lobby = React.lazy(() => import('./pages/Lobby'));
+const Store = React.lazy(() => import('./pages/Store'));
+const Profile = React.lazy(() => import('./pages/Profile'));
+const Friends = React.lazy(() => import('./pages/Friends'));
+const Rooms = React.lazy(() => import('./pages/Rooms'));
+const Settings = React.lazy(() => import('./pages/Settings'));
 import RoomLobby from './components/RoomLobby';
 import MultiplayerTable from './pages/MultiplayerTable';
 import { createProfile, getProfile } from './supabaseClient';
 
 const AuthWrapper = () => {
+    const location = useLocation();
     const { user, login } = useUser();
+
+    const hideNavBar = location.pathname.startsWith('/table');
 
     const handleJoin = async (phone, username, avatar, password) => {
         let profile;
@@ -49,7 +52,7 @@ const AuthWrapper = () => {
                 <Route path="/settings" element={<Settings />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
-            <NavBar />
+            {!hideNavBar && <NavBar />}
         </>
     );
 };
@@ -58,7 +61,9 @@ function App() {
     return (
         <Router>
             <UserProvider>
-                <AuthWrapper />
+                <Suspense fallback={<div className="app-loading">Loading...</div>}>
+                    <AuthWrapper />
+                </Suspense>
             </UserProvider>
         </Router>
     );

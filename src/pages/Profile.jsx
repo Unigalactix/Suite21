@@ -1,11 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { useUser } from '../context/UserContext';
 import CircularStat from '../components/CircularStat';
+import { getStakeSummary } from '../utils/localStats';
 import './Profile.css';
 
 const Profile = () => {
     const { user } = useUser();
     const [tab, setTab] = useState('stats');
+    const [stakeStats, setStakeStats] = useState([]);
+
+    useEffect(() => {
+        if (user?.player_id) {
+            setStakeStats(getStakeSummary(user.player_id));
+        }
+    }, [user?.player_id]);
 
     const friendStats = [
         { label: 'Games', value: user?.games_played || 0, icon: '🎮' },
@@ -53,6 +61,24 @@ const Profile = () => {
                     />
                 </div>
             </div>
+
+            {stakeStats.length > 0 && (
+                <div className="section-statistics">
+                    <div className="section-title">Stake Performance</div>
+                    <div className="stake-stats-list">
+                        {stakeStats.map((s) => (
+                            <div key={s.stake} className="stake-stat-row">
+                                <div className="stake-label">₮{s.stake} tables</div>
+                                <div className="stake-metrics">
+                                    <span>{s.hands} hands</span>
+                                    <span>{s.winRate}% win</span>
+                                    <span className="stake-profit">{s.netProfit >= 0 ? '+' : '-'}₮{Math.abs(s.netProfit)}</span>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
         </div>
     );
 };

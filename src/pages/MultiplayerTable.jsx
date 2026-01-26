@@ -30,6 +30,7 @@ const MultiplayerTable = () => {
         currentTurnPlayerId,
         message,
         isMyTurn,
+        connectionStatus,
         actions
     } = useMultiplayerBlackjack(roomId, players, user?.player_id);
 
@@ -42,9 +43,12 @@ const MultiplayerTable = () => {
         <div className="multiplayer-table">
             <header className="game-header">
                 <button className="back-btn" onClick={() => navigate(`/room/${roomId}`)}>
-                    ← Leave
+                     Leave
                 </button>
                 <div className="game-message">{message}</div>
+                <div className={`connection-pill ${connectionStatus}`}>
+                    {connectionStatus === 'live' ? 'Live' : connectionStatus === 'error' ? 'Offline' : 'Connecting...'}
+                </div>
             </header>
 
             {/* Dealer Zone */}

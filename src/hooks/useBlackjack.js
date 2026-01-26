@@ -3,10 +3,11 @@ import { BlackjackEngine } from '../engine/BlackjackEngine';
 import { soundManager } from '../engine/SoundManager';
 import { saveGameSession, getProfile, createProfile, updateUsername } from '../supabaseClient';
 import { getOptimalMove, getFeedback } from '../engine/BasicStrategy';
+import { addStakeResult } from '../utils/localStats';
 
 const engine = new BlackjackEngine();
 
-export const useBlackjack = (user, updateUserBankroll) => {
+export const useBlackjack = (user, updateUserBankroll, minBet = 5) => {
     const [currentUser, setCurrentUser] = useState(null); // Local fallback if needed
     const [gameState, setGameState] = useState('BETTING');
 
@@ -50,6 +51,12 @@ export const useBlackjack = (user, updateUserBankroll) => {
     const [dealerScore, setDealerScore] = useState({ total: 0 });
     const [message, setMessage] = useState('Place your bet');
 
+    const [strategyHint, setStrategyHint] = useState(null);
+    const [roundHistory, setRoundHistory] = useState([]);
+    const [winStreak, setWinStreak] = useState(0);
+    const [latestAchievement, setLatestAchievement] = useState(null);
+    const [lastBet, setLastBet] = useState(0);
+
     // Force update trigger
     const [tick, setTick] = useState(0);
 
@@ -68,6 +75,15 @@ export const useBlackjack = (user, updateUserBankroll) => {
         } else {
             setDealerScore(dScore);
         }
+        // Update basic strategy hint for the current situation (player vs dealer up-card)
+        if (engine.dealerHand[0] && engine.seats[0].hand.length > 0) {
+            const optimal = getOptimalMove(engine.seats[0].hand, engine.dealerHand[0]);
+            const map = { H: 'HIT', S: 'STAND', D: 'DOUBLE' };
+            setStrategyHint(`Basic strategy: ${map[optimal] || optimal}`);
+        } else {
+            setStrategyHint(null);
+        }
+
         setTick(t => t + 1);
     };
 
@@ -140,9 +156,22 @@ export const useBlackjack = (user, updateUserBankroll) => {
 
     const resetRound = () => {
         setGameState('BETTING');
-        setMessage('Place your bet');
         engine.dealerHand = [];
-        engine.seats.forEach(s => s.hand = []);
+        engine.seats.forEach(s => {
+            s.hand = [];
+            s.status = 'IDLE';
+        });
+
+        const player = engine.seats[0];
+        if (lastBet > 0 && player.bankroll >= lastBet) {
+            player.bet = lastBet;
+            player.bankroll -= lastBet;
+            setMessage('Tap DEAL to play again');
+        } else {
+            player.bet = 0;
+            setMessage('Place your bet');
+        }
+
         updateState();
     };
 
@@ -257,7 +286,9 @@ export const useBlackjack = (user, updateUserBankroll) => {
     const resolveGame = () => {
         const dScore = engine.calculateHandValue(engine.dealerHand);
 
-        engine.seats.forEach(seat => {
+        let playerRoundSummary = null;
+
+        engine.seats.forEach((seat, index) => {
             const pScore = engine.calculateHandValue(seat.hand);
             let won = false;
             let push = false;
@@ -272,12 +303,42 @@ export const useBlackjack = (user, updateUserBankroll) => {
                 push = true;
             }
 
+            const originalBet = seat.bet;
+
             if (won) {
-                if (pScore.isBlackjack) seat.bankroll += seat.bet * 2.5;
-                else seat.bankroll += seat.bet * 2;
+                if (pScore.isBlackjack) seat.bankroll += originalBet * 2.5;
+                else seat.bankroll += originalBet * 2;
             } else if (push) {
-                seat.bankroll += seat.bet;
+                seat.bankroll += originalBet;
             }
+
+            // Capture player round summary before clearing bet
+            if (index === 0) {
+                let resultLabel = 'PUSH';
+                if (pScore.isBust) resultLabel = 'BUST';
+                else if (dScore.isBust || (pScore.total > dScore.total && !push)) resultLabel = pScore.isBlackjack ? 'BLACKJACK' : 'WIN';
+                else if (pScore.total < dScore.total) resultLabel = 'LOSE';
+
+                let delta = 0;
+                if (won) {
+                    delta = pScore.isBlackjack ? originalBet * 1.5 : originalBet;
+                } else if (!push) {
+                    delta = -originalBet;
+                }
+
+                playerRoundSummary = {
+                    id: Date.now(),
+                    result: resultLabel,
+                    bet: originalBet,
+                    delta,
+                    playerTotal: pScore.total,
+                    dealerTotal: dScore.total
+                };
+
+                // Remember this bet for the AGAIN button
+                setLastBet(originalBet || 0);
+            }
+
             // Reset bet
             seat.bet = 0;
         });
@@ -291,6 +352,49 @@ export const useBlackjack = (user, updateUserBankroll) => {
         else if (pScore.total > dScore.total) { soundManager.playWin(); setMessage("You Win!"); }
         else if (pScore.total < dScore.total) { soundManager.playBust(); setMessage("Dealer Wins."); }
         else setMessage("Push.");
+
+        // Update round history (client-side only, last 5 rounds)
+        if (playerRoundSummary) {
+            setRoundHistory(prev => {
+                const next = [playerRoundSummary, ...prev];
+                return next.slice(0, 5);
+            });
+
+            // Update local per-stake stats (no schema changes)
+            if (user && user.player_id) {
+                addStakeResult(user.player_id, minBet, playerRoundSummary);
+            }
+        }
+
+        // Simple achievements (local session)
+        if (playerRoundSummary) {
+            let newStreak = winStreak;
+            if (playerRoundSummary.result === 'WIN' || playerRoundSummary.result === 'BLACKJACK') {
+                newStreak += 1;
+            } else if (playerRoundSummary.result === 'LOSE' || playerRoundSummary.result === 'BUST') {
+                newStreak = 0;
+            }
+            setWinStreak(newStreak);
+
+            let unlocked = null;
+            if (playerRoundSummary.result === 'BLACKJACK') {
+                unlocked = {
+                    id: 'blackjack_first_two',
+                    title: 'Blackjack!',
+                    description: 'Hit 21 on your first two cards.'
+                };
+            } else if (newStreak === 3) {
+                unlocked = {
+                    id: 'streak_3',
+                    title: 'On a Roll',
+                    description: 'Win 3 hands in a row.'
+                };
+            }
+
+            if (unlocked) {
+                setLatestAchievement(unlocked);
+            }
+        }
 
         // Sync to Cloud via Context
         if (updateUserBankroll) {
@@ -321,6 +425,9 @@ export const useBlackjack = (user, updateUserBankroll) => {
         dealerScore,
         message,
         stats, // Export Accuracy
+        strategyHint,
+        roundHistory,
+        latestAchievement,
         actions: { deal: dealGame, hit, stand, placeBet, clearBet, login, changeName, resetRound }
     };
 };

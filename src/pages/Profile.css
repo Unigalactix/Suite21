@@ -182,3 +182,33 @@
     gap: var(--space-xl);
     justify-content: center;
 }
+
+.stake-stats-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stake-stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--bg-surface);
+    border-radius: var(--radius-md);
+}
+
+.stake-label {
+    font-size: 0.9rem;
+}
+
+.stake-metrics {
+    display: flex;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.stake-profit {
+    font-family: var(--font-mono);
+}

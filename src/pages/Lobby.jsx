@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
+import { supabase } from '../supabaseClient';
 import './Lobby.css';
 
 const Lobby = () => {
@@ -14,6 +15,11 @@ const Lobby = () => {
 
     return (
         <div className="lobby-page">
+            {!supabase && (
+                <div className="offline-banner">
+                    Playing in offline mode – multiplayer and friends are disabled.
+                </div>
+            )}
             {/* Balance Header */}
             <div className="balance-header">
                 <div className="balance-icon">🪙</div>

@@ -148,8 +148,20 @@ const RoomLobby = () => {
             )}
 
             <div className="room-code">
-                <span>Room ID:</span>
-                <code>{roomId.slice(0, 8)}</code>
+                <div className="room-code-main">
+                    <span>Room ID:</span>
+                    <code>{roomId.slice(0, 8)}</code>
+                </div>
+                <button
+                    className="copy-link-btn"
+                    onClick={() => {
+                        const link = `${window.location.origin}/room/${roomId}`;
+                        navigator.clipboard.writeText(link).catch(() => {});
+                        alert('Invite link copied to clipboard');
+                    }}
+                >
+                    Copy invite link
+                </button>
             </div>
         </div>
     );

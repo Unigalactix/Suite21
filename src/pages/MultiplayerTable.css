@@ -219,3 +219,20 @@
         grid-template-columns: 1fr;
     }
 }
+
+.connection-pill {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-medium);
+}
+
+.connection-pill.live {
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+}
+
+.connection-pill.error {
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+}
