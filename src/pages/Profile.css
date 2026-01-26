@@ -120,3 +120,138 @@
 .history-item.loss .net-amt {
     color: #666;
 }
+
+/* Edit Profile Button */
+.edit-profile-btn {
+    margin-top: 15px;
+    background: var(--bg-elevated);
+    border: 1px solid #333;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+.edit-profile-btn:hover {
+    border-color: #666;
+    background: var(--bg-surface);
+}
+
+/* Edit Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.edit-modal {
+    background: var(--bg-elevated);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: var(--shadow-lg);
+}
+
+.edit-modal h2 {
+    margin: 0 0 20px 0;
+    font-size: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #888;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.profile-input {
+    width: 100%;
+    padding: 12px;
+    background: #000;
+    border: 1px solid #333;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+}
+
+.profile-input:focus {
+    border-color: #666;
+}
+
+.avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.avatar-option {
+    font-size: 2rem;
+    padding: 10px;
+    background: #000;
+    border: 2px solid #222;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.avatar-option:hover {
+    border-color: #444;
+    transform: scale(1.1);
+}
+
+.avatar-option.selected {
+    border-color: #fff;
+    background: #111;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.btn-cancel,
+.btn-save {
+    flex: 1;
+    padding: 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    font-size: 0.9rem;
+}
+
+.btn-cancel {
+    background: #222;
+    color: #888;
+}
+
+.btn-save {
+    background: #fff;
+    color: #000;
+}
+
+.btn-save:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

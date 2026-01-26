@@ -49,20 +49,22 @@ export const UserProvider = ({ children }) => {
         }
     };
 
+    const updateUser = (updatedProfile) => {
+        setUser(updatedProfile);
+        saveLocalParams(updatedProfile.player_id, updatedProfile);
+    };
+
     const isGuest = user && user.player_id.startsWith('guest_');
 
     const migrateAccount = async (phone, password) => {
         if (!isGuest) return;
         const { createProfile } = await import('../supabaseClient');
-        // Create new cloud profile using current guest stats
         const newProfile = await createProfile(phone, user.username, user.avatar, password, {
             bankroll: user.bankroll,
             hands_played: user.hands_played
         });
         if (newProfile) {
-            // Success: Switch local user to new profile
             login(newProfile);
-            // Optional: Clean up old guest key from local storage
             localStorage.removeItem('suite21_' + user.player_id);
             return true;
         }
@@ -70,7 +72,7 @@ export const UserProvider = ({ children }) => {
     };
 
     return (
-        <UserContext.Provider value={{ user, login, logout, updateBankroll, loading, isGuest, migrateAccount }}>
+        <UserContext.Provider value={{ user, login, logout, updateBankroll, updateUser, loading, isGuest, migrateAccount }}>
             {children}
         </UserContext.Provider>
     );

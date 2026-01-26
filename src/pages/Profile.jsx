@@ -4,8 +4,6 @@ import { supabase } from '../supabaseClient';
 import Heatmap from '../components/Heatmap';
 import './Profile.css';
 
-import { replace } from 'react-router-dom';
-
 const GuestConverter = () => {
     const { migrateAccount } = useUser();
     const [open, setOpen] = useState(false);
@@ -16,10 +14,8 @@ const GuestConverter = () => {
     const handleSave = async (e) => {
         e.preventDefault();
         try {
-            // Basic validation
             if (phone.length < 10) throw new Error("Invalid Phone");
             if (pass.length < 4) throw new Error("Password too short");
-
             await migrateAccount(phone.replace(/\D/g, ''), pass);
             setOpen(false);
         } catch (e) {
@@ -52,71 +48,150 @@ const GuestConverter = () => {
             </form>
         </div>
     )
-}
+};
+
+const ProfileEditModal = ({ user, onClose, onSave }) => {
+    const [username, setUsername] = useState(user?.username || '');
+    const [avatar, setAvatar] = useState(user?.avatar || '😎');
+    const [loading, setLoading] = useState(false);
+
+    const avatarOptions = ['😎', '🎮', '👤', '🃏', '💎', '🎯', '🔥', '⭐', '🎲', '👑'];
+
+    const handleSave = async (e) => {
+        e.preventDefault();
+        if (!username.trim()) {
+            alert('Username cannot be empty');
+            return;
+        }
+
+        setLoading(true);
+        const success = await onSave({ username: username.trim(), avatar });
+        setLoading(false);
+
+        if (success) {
+            onClose();
+        }
+    };
+
+    return (
+        <div className="modal-overlay" onClick={onClose}>
+            <div className="edit-modal" onClick={(e) => e.stopPropagation()}>
+                <h2>Edit Profile</h2>
+                <form onSubmit={handleSave}>
+                    <div className="form-group">
+                        <label>Username</label>
+                        <input
+                            type="text"
+                            value={username}
+                            onChange={(e) => setUsername(e.target.value)}
+                            placeholder="Your display name"
+                            maxLength={20}
+                            className="profile-input"
+                        />
+                    </div>
+
+                    <div className="form-group">
+                        <label>Avatar</label>
+                        <div className="avatar-grid">
+                            {avatarOptions.map(emoji => (
+                                <button
+                                    key={emoji}
+                                    type="button"
+                                    className={`avatar-option ${avatar === emoji ? 'selected' : ''}`}
+                                    onClick={() => setAvatar(emoji)}
+                                >
+                                    {emoji}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="modal-actions">
+                        <button type="button" className="btn-cancel" onClick={onClose}>
+                            Cancel
+                        </button>
+                        <button type="submit" className="btn-save" disabled={loading}>
+                            {loading ? 'Saving...' : 'Save Changes'}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    );
+};
 
 const Profile = () => {
-    const { user } = useUser();
-    const [history, setHistory] = useState([]);
+    const { user, updateUser } = useUser();
+    const [showEditModal, setShowEditModal] = useState(false);
 
-    useEffect(() => {
-        if (user && supabase) {
-            // Mocking history for now as we didn't strictly set up a history table yet
-            // In a real app we would fetch from 'game_history'
-            // For demo: Show dummy data based on user id seeds
-            setHistory([
-                { result: 'WIN', net: +50, hand: 'K♥ J♠', dealer: '9♦ Q♣' },
-                { result: 'LOSS', net: -25, hand: '8♠ 2♦ 5♣', dealer: 'K♦ 10♣' },
-                { result: 'WIN', net: +150, hand: 'A♠ K♠', dealer: '7♥ 8♣' },
-                { result: 'PUSH', net: 0, hand: '10♥ 8♦', dealer: '9♠ 9♣' },
-            ]);
+    const handleSaveProfile = async (updates) => {
+        if (!user || !supabase) return false;
+
+        try {
+            const { error } = await supabase
+                .from('game_stats')
+                .update(updates)
+                .eq('player_id', user.player_id);
+
+            if (error) throw error;
+
+            // Update local user context
+            updateUser({ ...user, ...updates });
+            return true;
+        } catch (err) {
+            console.error('Update profile error:', err);
+            alert('Failed to update profile');
+            return false;
         }
-    }, [user]);
+    };
 
-    if (!user) return <div>Connect Wallet to view.</div>;
+    if (!user) {
+        return <div className="profile-container">Loading...</div>;
+    }
+
+    const isGuest = user.player_id?.startsWith('guest_');
 
     return (
         <div className="profile-container">
+            {isGuest && <GuestConverter />}
+
             <div className="profile-header">
                 <div className="avatar-large">{user.avatar || '😎'}</div>
-                <h2>{user.username}</h2>
-                <div className="uid">ID: {user.player_id}</div>
-            </div>
+                <h2>{user.username || 'Player'}</h2>
+                <p className="uid">ID: {user.player_id?.slice(-8)}</p>
 
-            {/* Guest Save Prompt */}
-            {user.player_id.startsWith('guest_') && <GuestConverter />}
+                <button
+                    className="edit-profile-btn"
+                    onClick={() => setShowEditModal(true)}
+                >
+                    ✏️ Edit Profile
+                </button>
+            </div>
 
             <div className="stats-grid">
                 <div className="stat-box">
                     <label>Bankroll</label>
-                    <div className="val">₮{user.bankroll}</div>
+                    <div className="val">₮{user.bankroll || 0}</div>
                 </div>
                 <div className="stat-box">
-                    <label>Hands</label>
-                    <div className="val">{user.hands_played}</div>
+                    <label>Games</label>
+                    <div className="val">{user.games_played || 0}</div>
                 </div>
                 <div className="stat-box">
                     <label>Win Rate</label>
-                    <div className="val">48%</div>
+                    <div className="val">{user.games_played > 0 ? Math.round((user.games_won / user.games_played) * 100) : 0}%</div>
                 </div>
             </div>
 
-            <Heatmap />
+            <Heatmap playerId={user.player_id} />
 
-            <div className="history-section">
-                <h3>Last Hands</h3>
-                <div className="history-list">
-                    {history.map((h, i) => (
-                        <div key={i} className={`history-item ${h.result.toLowerCase()}`}>
-                            <div className="result-badge">{h.result[0]}</div>
-                            <div className="hand-details">
-                                <div>You: {h.hand}</div>
-                                <div>Dlr: {h.dealer}</div>
-                            </div>
-                            <div className="net-amt">{h.net > 0 ? '+' : ''}₮{h.net}</div>
-                        </div>
-                    ))}
-                </div>
-            </div>
+            {showEditModal && (
+                <ProfileEditModal
+                    user={user}
+                    onClose={() => setShowEditModal(false)}
+                    onSave={handleSaveProfile}
+                />
+            )}
         </div>
     );
 };
