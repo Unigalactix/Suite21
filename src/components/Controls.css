@@ -1,88 +1,113 @@
 .controls-container {
     display: flex;
+    gap: 12px;
     justify-content: center;
     align-items: center;
-    gap: var(--space-xl);
-    padding: var(--space-xl);
-    margin-top: auto;
-    margin-bottom: var(--space-lg);
 }
 
-/* The Primary Deal/Rebet Button - Pill Shape */
-.big-btn {
-    min-width: 200px;
-    height: 56px;
-    background: var(--brand-primary);
+/* Flat Minimal Buttons */
+.btn-action {
+    background: var(--card-white);
+    border: none;
+    color: #000;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 16px 32px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all var(--speed-fast);
+    text-transform: uppercase;
+    min-width: 100px;
+}
+
+.btn-action:hover:not(:disabled) {
+    background: #f5f5f5;
+    transform: scale(1.02);
+}
+
+.btn-action:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.btn-action:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Hit Button - Primary */
+.btn-hit {
+    background: var(--card-white);
+    color: #000;
+}
+
+/* Stand Button - Secondary */
+.btn-stand {
+    background: var(--card-dark);
+    color: #fff;
+    border: 1px solid var(--border-medium);
+}
+
+.btn-stand:hover:not(:disabled) {
+    background: #2a2a2a;
+}
+
+/* Double Button - Accent */
+.btn-double {
+    background: var(--accent-green);
+    color: #000;
+}
+
+.btn-double:hover:not(:disabled) {
+    background: #22c55e;
+}
+
+/* Primary Big Button */
+.btn-primary {
+    background: var(--card-white);
+    border: none;
     color: #000;
     font-family: var(--font-sans);
     font-weight: 700;
     font-size: 1rem;
-    letter-spacing: 0.5px;
-    border: none;
-    border-radius: var(--radius-full);
+    padding: 18px 48px;
+    border-radius: var(--radius-sm);
     cursor: pointer;
-    box-shadow: 0 0 20px rgba(76, 237, 167, 0.2);
-    /* Soft glow */
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 1px;
+    transition: all var(--speed-fast);
     text-transform: uppercase;
 }
 
-.big-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 30px rgba(76, 237, 167, 0.4);
+.btn-primary:hover:not(:disabled) {
+    background: #f5f5f5;
+    transform: scale(1.02);
 }
 
-.big-btn:active {
-    transform: scale(0.96);
+.btn-primary:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
 }
 
-/* Action Buttons (Hit/Stand) - Outline & Glass */
-.btn-action {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(255, 255, 255, 0.03);
-    /* subtle glass */
-    color: var(--text-secondary);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 700;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s ease;
-    backdrop-filter: blur(10px);
-}
-
-.btn-action span {
+/* Keyboard hints */
+kbd {
+    display: block;
+    font-size: 0.65rem;
+    opacity: 0.4;
     margin-top: 4px;
+    font-family: var(--font-mono);
 }
 
-/* Hit - Positive Action */
-.btn-hit {
-    border-color: rgba(76, 237, 167, 0.3);
-    color: var(--brand-primary);
-}
+/* Desktop: Larger buttons */
+@media (min-width: 1025px) {
+    .btn-action {
+        padding: 18px 40px;
+        font-size: 1rem;
+        min-width: 120px;
+    }
 
-.btn-hit:hover {
-    background: rgba(76, 237, 167, 0.1);
-    border-color: var(--brand-primary);
-    box-shadow: 0 0 15px rgba(76, 237, 167, 0.1);
-    transform: scale(1.05);
-}
-
-/* Stand - Stop Action */
-.btn-stand {
-    border-color: rgba(239, 68, 68, 0.3);
-    color: var(--brand-danger);
-}
-
-.btn-stand:hover {
-    background: rgba(239, 68, 68, 0.1);
-    border-color: var(--brand-danger);
-    box-shadow: 0 0 15px rgba(239, 68, 68, 0.1);
-    transform: scale(1.05);
+    .btn-primary {
+        padding: 20px 56px;
+        font-size: 1.1rem;
+    }
 }
