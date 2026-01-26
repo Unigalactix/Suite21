@@ -4,6 +4,32 @@
     margin: 0 auto;
 }
 
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+header p {
+    color: #666;
+    margin-top: 5px;
+}
+
+.refresh-timer {
+    margin-top: 15px;
+    padding: 10px 15px;
+    background: var(--bg-elevated);
+    border: 1px solid #333;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: #888;
+    display: inline-block;
+}
+
 .tasks-list {
     display: flex;
     flex-direction: column;
@@ -15,12 +41,13 @@
     background: #111;
     border: 1px solid #333;
     padding: 20px;
+    border-radius: 8px;
+    transition: all 0.3s;
 }
 
 .task-card.done {
-    opacity: 0.5;
-    pointer-events: none;
-    border-color: var(--brand-gold);
+    opacity: 0.6;
+    border-color: var(--accent-emerald);
 }
 
 .task-header {
@@ -50,11 +77,31 @@
     padding: 10px;
     cursor: pointer;
     font-size: 0.8rem;
+    border-radius: 4px;
+    transition: all 0.2s;
 }
 
-.options-grid button:hover {
+.options-grid button:hover:not(:disabled) {
     background: #222;
-    border-color: #FFF;
+    border-color: #fff;
+}
+
+.options-grid button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.options-grid button.correct {
+    border-color: var(--accent-emerald);
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.completed-badge {
+    text-align: center;
+    color: var(--accent-emerald);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-top: 10px;
 }
 
 .iap-section h3 {
@@ -67,18 +114,27 @@
 
 .iap-grid {
     display: flex;
-    gap: 20px;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
 .iap-btn {
     flex: 1;
-    background: #0A0A0A;
+    min-width: 120px;
+    background: #0a0a0a;
     border: 1px solid #222;
     padding: 15px;
     display: flex;
     flex-direction: column;
     align-items: center;
     cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.iap-btn:hover {
+    border-color: #444;
+    background: #111;
 }
 
 .amount {
@@ -86,4 +142,9 @@
     font-weight: bold;
     font-size: 1.2rem;
     margin-bottom: 5px;
+}
+
+.iap-btn .price {
+    color: #666;
+    font-size: 0.9rem;
 }

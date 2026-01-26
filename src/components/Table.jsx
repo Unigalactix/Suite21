@@ -1,14 +1,18 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useDrag } from '@use-gesture/react';
 import { useUser } from '../context/UserContext';
 import { useBlackjack } from '../hooks/useBlackjack';
 import Hand from './Hand';
 import Controls from './Controls';
 import Chip from './Chip';
+import GameResultOverlay from './GameResultOverlay';
+import HelpModal from './HelpModal';
 import './Table.css';
 
 const Table = ({ minBet = 5 }) => {
     const { user, updateBankroll } = useUser();
+    const [showHelp, setShowHelp] = useState(false);
+    const [gameResult, setGameResult] = useState(null);
     const {
         gameState,
         playerSeat,
