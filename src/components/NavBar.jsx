@@ -1,28 +1,32 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { useUser } from '../context/UserContext';
-import './NavBar.css';
+import './Navbar.css';
 
-const NavBar = () => {
-    const { user } = useUser();
-    if (!user) return null;
-
+const Navbar = () => {
     return (
         <nav className="navbar">
-            <div className="nav-logo">Suite21</div>
-            <div className="nav-links">
-                <NavLink to="/" className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>Lobby</NavLink>
-                <NavLink to="/friends" className="nav-item">Friends</NavLink>
-                <NavLink to="/rooms" className="nav-item">Rooms</NavLink>
-                <NavLink to="/profile" className="nav-item">Stats</NavLink>
-                <NavLink to="/store" className="nav-item store-link">Earn ₮</NavLink>
-            </div>
-            <div className="nav-user">
-                <span>{user.avatar || '😎'}</span>
-                <span className="balance">₮{user.bankroll}</span>
-            </div>
+            <NavLink to="/" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+                <span className="nav-icon icon-home"></span>
+                <span>Home</span>
+            </NavLink>
+            <NavLink to="/profile" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+                <span className="nav-icon icon-profile"></span>
+                <span>Profile</span>
+            </NavLink>
+            <NavLink to="/store" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+                <span className="nav-icon icon-shop"></span>
+                <span>Shop</span>
+            </NavLink>
+            <NavLink to="/friends" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+                <span className="nav-icon icon-friends"></span>
+                <span>Friends</span>
+            </NavLink>
+            <NavLink to="/settings" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+                <span className="nav-icon icon-settings"></span>
+                <span>Settings</span>
+            </NavLink>
         </nav>
     );
 };
 
-export default NavBar;
+export default Navbar;

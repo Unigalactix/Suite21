@@ -6,26 +6,33 @@
     transition: transform var(--speed-fast);
 }
 
-/* Face Card - Clean White */
+/* Face Card - Super Minimal Centered Design */
 .card-face {
     background: var(--card-white);
     border: 1px solid var(--border-medium);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-content {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
 }
 
-.card-rank {
-    font-size: 2.5rem;
+.card-rank-large {
+    font-size: 3rem;
     font-weight: 700;
     line-height: 1;
     font-family: var(--font-sans);
 }
 
-.card-suit {
-    font-size: 1.8rem;
-    margin-top: -8px;
+.card-suit-large {
+    font-size: 2rem;
+    margin-top: -4px;
+    line-height: 1;
 }
 
 /* Back Card - Minimal Dark */
@@ -48,16 +55,16 @@
 /* Desktop: Larger cards */
 @media (min-width: 1025px) {
     .card {
-        width: 100px;
-        height: 140px;
+        width: 110px;
+        height: 154px;
     }
 
-    .card-rank {
-        font-size: 3rem;
+    .card-rank-large {
+        font-size: 4rem;
     }
 
-    .card-suit {
-        font-size: 2.2rem;
+    .card-suit-large {
+        font-size: 2.5rem;
     }
 }
 

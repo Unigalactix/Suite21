@@ -15,13 +15,16 @@ const Card = ({ rank, suit, hidden = false }) => {
         );
     }
 
+    // Super minimal - just number and suit centered
     return (
         <div className="card card-face">
-            <div className="card-rank" style={{ color: getSuitColor() }}>
-                {rank}
-            </div>
-            <div className="card-suit" style={{ color: getSuitColor() }}>
-                {suit}
+            <div className="card-content">
+                <div className="card-rank-large" style={{ color: getSuitColor() }}>
+                    {rank}
+                </div>
+                <div className="card-suit-large" style={{ color: getSuitColor() }}>
+                    {suit}
+                </div>
             </div>
         </div>
     );
