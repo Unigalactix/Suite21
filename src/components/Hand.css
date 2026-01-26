@@ -1,0 +1,89 @@
+.hand-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: var(--space-md) 0;
+    position: relative;
+    min-height: 160px;
+}
+
+.cards-area {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    height: 140px;
+    width: 100%;
+}
+
+.card-wrapper {
+    position: absolute;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Card Styling from Card.jsx context */
+.card {
+    width: 90px;
+    height: 130px;
+    background-color: #E0E0E0;
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-xs);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    font-family: var(--font-mono);
+    font-weight: bold;
+    position: relative;
+}
+
+.card.hidden-card {
+    background-color: var(--bg-elevation-2);
+}
+
+.card-top-left {
+    position: absolute;
+    top: 4px;
+    left: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.card-bottom-right {
+    position: absolute;
+    bottom: 4px;
+    right: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1.2rem;
+    line-height: 1;
+    transform: rotate(180deg);
+}
+
+.big-center-suit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3.5rem;
+    opacity: 0.2;
+}
+
+.hand-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.hand-score {
+    background: var(--bg-elevation-2);
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    border: var(--border-subtle);
+}

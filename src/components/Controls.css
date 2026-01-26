@@ -1,0 +1,50 @@
+.controls-container {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    margin-top: auto;
+    /* Push to bottom */
+}
+
+.big-btn {
+    width: 200px;
+    height: 60px;
+    background: var(--brand-primary);
+    color: #000;
+    font-weight: 800;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+    transition: transform 0.1s;
+}
+
+.big-btn:active {
+    transform: scale(0.95);
+}
+
+.btn-action {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    background: var(--bg-elevation-2);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.btn-hit {
+    background: var(--brand-primary);
+    color: black;
+}
+
+.btn-stand {
+    background: var(--brand-danger);
+}

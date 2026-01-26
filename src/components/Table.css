@@ -1,0 +1,32 @@
+.table-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.table-header {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brand-gold);
+    font-weight: bold;
+    font-family: var(--font-mono);
+}
+
+.dealer-zone {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: var(--space-xl);
+}
+
+.player-zone {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

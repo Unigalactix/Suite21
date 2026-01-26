@@ -1,0 +1,28 @@
+@import './styles/variables.css';
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    /* Prevent scroll for app-like feel on mobile */
+    overflow: hidden;
+    user-select: none;
+}
+
+#root {
+    width: 100%;
+    height: 100vh;
+    max-width: 600px;
+    /* Mobile width constraint */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Scrollbar hiding */
+::-webkit-scrollbar {
+    display: none;
+}
