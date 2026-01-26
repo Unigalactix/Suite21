@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import './Chip.css';
 
 const Chip = ({ value, onClick, selected = false }) => {
     const styles = {
