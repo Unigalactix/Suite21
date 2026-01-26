@@ -14,9 +14,20 @@ export const UserProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
+    // Restore session on mount
+    useEffect(() => {
+        const phone = localStorage.getItem('suite21_last_user');
+        if (phone) {
+            const saved = getLocalParams(phone);
+            if (saved) setUser(saved);
+        }
+        setLoading(false);
+    }, []);
+
     const login = (profile) => {
         setUser(profile);
         saveLocalParams(profile.player_id, profile); // sync local
+        localStorage.setItem('suite21_last_user', profile.player_id);
     };
 
     const logout = () => {
