@@ -18,15 +18,12 @@ const AuthWrapper = () => {
     // but we need to do the async fetch first.
     // Let's implement a wrapper handler.
 
-    const handleJoin = async (phone, username, avatar) => {
+    const handleJoin = async (phone, username, avatar, password) => {
         // Logic similar to useBlackjack's login but global
         let profile;
         if (username) {
-            // New with avatar
-            // We need to update createProfile in supabaseClient to accept avatar
-            // but for now let's assume it puts it in metadata or we fix it.
-            // Actually, let's just pass it to user object for local usage if DB doesn't have col yet.
-            profile = await createProfile(phone, username, avatar);
+            // New user with password
+            profile = await createProfile(phone, username, avatar, password);
         } else {
             profile = await getProfile(phone);
         }

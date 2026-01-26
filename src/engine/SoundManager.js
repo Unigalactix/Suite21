@@ -3,7 +3,7 @@ export class SoundManager {
         this.ctx = new (window.AudioContext || window.webkitAudioContext)();
         this.enabled = true;
         this.masterGain = this.ctx.createGain();
-        this.masterGain.gain.value = 0.3; // Lower master volume for subtlety
+        this.masterGain.gain.value = 0.15; // Much quieter master volume
         this.masterGain.connect(this.ctx.destination);
     }
 
@@ -22,7 +22,7 @@ export class SoundManager {
         osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
 
         gain.gain.setValueAtTime(0, this.ctx.currentTime);
-        gain.gain.linearRampToValueAtTime(vol, this.ctx.currentTime + 0.01); // Attack
+        gain.gain.linearRampToValueAtTime(vol, this.ctx.currentTime + 0.005); // Faster soft attack
 
         if (ramp) {
             gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration); // Decay
@@ -50,13 +50,13 @@ export class SoundManager {
         noise.buffer = buffer;
 
         const gain = this.ctx.createGain();
-        gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+        gain.gain.setValueAtTime(vol * 0.5, this.ctx.currentTime); // Softer noise
         gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + duration);
 
         // Lowpass filter for "swish" sound
         const filter = this.ctx.createBiquadFilter();
         filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(1000, this.ctx.currentTime);
+        filter.frequency.setValueAtTime(800, this.ctx.currentTime); // Lower filter for "heavier" card stock sound
         filter.frequency.linearRampToValueAtTime(100, this.ctx.currentTime + duration);
 
         noise.connect(filter);
@@ -66,33 +66,34 @@ export class SoundManager {
     }
 
     playClick() {
-        // "Glassy" high-end click
-        this.playTone(2000, 'sine', 0.05, 0.05);
+        // Soft "Pop" (Wood block style)
+        this.playTone(600, 'sine', 0.05, 0.2);
     }
 
     playChip() {
-        // Ceramic chip clack
-        this.playTone(1800, 'sine', 0.03, 0.05);
-        setTimeout(() => this.playTone(2200, 'sine', 0.03, 0.03), 10);
+        // Heavier clay chip sound
+        // Two tones, quick succession, lower pitch
+        this.playTone(1200, 'sine', 0.02, 0.1);
+        setTimeout(() => this.playTone(1400, 'sine', 0.02, 0.08), 15);
     }
 
     playDeal() {
-        // Card slide friction
-        this.playNoise(0.2, 0.2);
+        // Smooth card friction
+        this.playNoise(0.15, 0.3);
     }
 
     playWin() {
-        // Casino Chime (Major Triad)
+        // Elegant chord (Major 9th), very soft
         const now = this.ctx.currentTime;
-        [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => { // C Major 7
-            setTimeout(() => this.playTone(freq, 'sine', 0.6, 0.1), i * 80);
+        // C4, E4, G4, B4, D5 (C Major 9)
+        [261.63, 329.63, 392.00, 493.88, 587.33].forEach((freq, i) => {
+            setTimeout(() => this.playTone(freq, 'sine', 0.8, 0.15), i * 60);
         });
     }
 
     playBust() {
-        // Low "Womp"
-        this.playTone(100, 'sawtooth', 0.4, 0.15);
-        this.playTone(98, 'sine', 0.4, 0.2);
+        // Subtle low thud, not a cartoon "womp"
+        this.playTone(60, 'triangle', 0.3, 0.4);
     }
 }
 

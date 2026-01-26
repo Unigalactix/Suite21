@@ -24,16 +24,27 @@ export const saveLocalParams = (phone, data) => {
 
 // --- Unified Data API ---
 
-// 1. Get Profile
+// --- Helper: Simple Hash (SHA-256) ---
+async function hashPassword(plainText) {
+    if (!plainText) return null;
+    const msgBuffer = new TextEncoder().encode(plainText);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// --- Unified Data API ---
+
+// 1. Get Profile (Verification)
 export const getProfile = async (phone) => {
-    // Try Supabase first
-    if (supabase) {
+    // Try Supabase first (Skip for guests)
+    if (supabase && !phone.startsWith('guest_')) {
         try {
             const { data, error } = await supabase
                 .from('game_stats')
                 .select('*')
                 .eq('player_id', phone)
-                .maybeSingle(); // Use maybeSingle to avoid 406 errors on 0 rows
+                .maybeSingle();
 
             if (!error && data) return data;
             if (error) console.warn("Supabase Fetch Error (falling back to local):", error.message);
@@ -46,19 +57,34 @@ export const getProfile = async (phone) => {
     return getLocalParams(phone);
 }
 
+// 1.5 Verify Password
+export const verifyPassword = async (phone, inputPassword) => {
+    const profile = await getProfile(phone);
+    if (!profile) return false;
+
+    // If no password set, allow entry (legacy users)
+    if (!profile.password_hash) return true;
+
+    const inputHash = await hashPassword(inputPassword);
+    return inputHash === profile.password_hash;
+}
+
 // 2. Create New Profile
-export const createProfile = async (phone, username, avatar) => {
+export const createProfile = async (phone, username, avatar, password, initialStats = {}) => {
+    const pHash = await hashPassword(password);
+
     const newProfile = {
         player_id: phone,
         username: username || `Player ${phone.slice(-4)}`,
         avatar: avatar || '😎',
-        bankroll: 1000,
-        hands_played: 0,
+        bankroll: initialStats.bankroll || 1000,
+        hands_played: initialStats.hands_played || 0,
+        password_hash: pHash,
         updated_at: new Date().toISOString()
     };
 
-    // Try Supabase
-    if (supabase) {
+    // Try Supabase (Skip for guests)
+    if (supabase && !phone.startsWith('guest_')) {
         try {
             const { data, error } = await supabase
                 .from('game_stats')
@@ -122,8 +148,8 @@ export const saveGameSession = async (phone, bankroll) => {
     const updated = { ...local, player_id: phone, bankroll, updated_at: new Date().toISOString() };
     saveLocalParams(phone, updated);
 
-    // Try Async Sync to Cloud
-    if (supabase) {
+    // Try Async Sync to Cloud (Skip for Guests)
+    if (supabase && !phone.startsWith('guest_')) {
         supabase
             .from('game_stats')
             .upsert({
@@ -131,7 +157,7 @@ export const saveGameSession = async (phone, bankroll) => {
                 bankroll: bankroll,
                 // We prefer to keep username if it exists, otherwise ignore
                 updated_at: new Date()
-            }, { onConflict: 'player_id' })
+            }, { onConflict: 'player_id', ignoreDuplicates: false }) // Upsert properly
             .then(({ error }) => {
                 if (error) console.warn("Cloud Sync Error:", error.message);
             });
