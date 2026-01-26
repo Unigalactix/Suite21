@@ -1,7 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { UserProvider, useUser } from './context/UserContext';
-import Navbar from './components/Navbar';
+import NavBar from './components/NavBar';
 import ProfileModal from './components/ProfileModal';
 import Table from './components/Table';
 import Lobby from './pages/Lobby';
@@ -12,7 +12,6 @@ import Rooms from './pages/Rooms';
 import Settings from './pages/Settings';
 import RoomLobby from './components/RoomLobby';
 import MultiplayerTable from './pages/MultiplayerTable';
-import ErrorBoundary from './components/ErrorBoundary';
 import { createProfile, getProfile } from './supabaseClient';
 
 const AuthWrapper = () => {
@@ -50,7 +49,7 @@ const AuthWrapper = () => {
                 <Route path="/settings" element={<Settings />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
-            <Navbar />
+            <NavBar />
         </>
     );
 };
