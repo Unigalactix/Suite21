@@ -1,36 +1,48 @@
 :root {
-    --bg-dark: #000;
+    /* Pure Black Theme */
+    --bg-dark: #000000;
     --bg-elevated: #0a0a0a;
-    --bg-surface: #111;
-    --text-primary: #FFF;
-    --text-secondary: #888;
+    --bg-surface: #141414;
+    --text-primary: #FFFFFF;
+    --text-secondary: #666666;
+    --text-dim: #404040;
+
+    /* Accent Colors */
+    --accent-green: #4ade80;
+    --accent-red: #ef4444;
     --brand-gold: #f59e0b;
-    --accent-emerald: #10b981;
-    --accent-ruby: #ef4444;
+
+    /* Card Colors */
+    --card-white: #FFFFFF;
+    --card-dark: #1a1a1a;
+    --card-border: #2a2a2a;
+
+    /* Borders - Minimal */
+    --border-subtle: #1a1a1a;
+    --border-medium: #2a2a2a;
 
     /* Fonts */
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+    --font-mono: 'SF Mono', 'Consolas', 'Monaco', monospace;
 
-    /* Spacing - Increased by 20% */
-    --space-xs: 6px;
-    --space-sm: 12px;
-    --space-md: 24px;
-    --space-lg: 36px;
-    --space-xl: 48px;
+    /* Spacing */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
 
-    /* Border Radius - Flattened */
+    /* Border Radius - Sharp & Minimal */
     --radius-none: 0px;
     --radius-sm: 4px;
+    --radius-md: 8px;
     --radius-pill: 999px;
 
-    /* Shadows - Simplified */
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.3);
-    --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.4);
+    /* Shadows - Removed for flat design */
+    --shadow-none: none;
 
-    /* Animation - Faster */
+    /* Animation - Instant */
+    --speed-instant: 0ms;
     --speed-fast: 100ms;
     --speed-base: 150ms;
-    --speed-slow: 300ms;
 }

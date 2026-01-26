@@ -61,7 +61,6 @@
     align-items: center;
     justify-content: center;
     flex: 1;
-    /* Take remaining space for perfect centering */
 }
 
 .dealer-zone {
@@ -81,7 +80,6 @@
     min-height: 180px;
 }
 
-/* Middle Layout - OLD (for multiplayer with bots) */
 .seats-row {
     flex: 1;
     display: flex;
@@ -98,7 +96,6 @@
     transition: opacity 0.3s;
 }
 
-/* Bots fade into background */
 .bot-seat {
     position: absolute;
     top: 50%;
@@ -119,7 +116,6 @@
     transform: scale(1.0);
 }
 
-/* Player Stats - IMPROVED ALIGNMENT */
 .player-stats {
     display: flex;
     gap: 20px;
@@ -135,7 +131,6 @@
     letter-spacing: 0.5px;
 }
 
-/* Change name button */
 .change-name-btn {
     margin-top: 8px;
     font-size: 0.7rem;
@@ -148,7 +143,6 @@
     color: #fff;
 }
 
-/* Controls Area - IMPROVED BALANCE */
 .controls-area {
     padding: var(--space-lg) var(--space-md);
     display: flex;
@@ -157,7 +151,6 @@
     gap: var(--space-md);
     min-height: 200px;
     justify-content: center;
-    /* Center controls vertically */
 }
 
 .betting-ui {
@@ -188,7 +181,6 @@
     justify-content: center;
 }
 
-/* Typography Buttons */
 .btn-text {
     background: none;
     border: none;
@@ -234,8 +226,8 @@
     box-shadow: 0 2px 0 #ccc, 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-/* Mobile Responsive */
-@media (max-width: 500px) {
+/* Mobile Bottom Sheet - MOBILE ONLY */
+@media (max-width: 768px) {
     .controls-area {
         position: fixed;
         bottom: 0;
@@ -252,6 +244,23 @@
 
     .player-area-centered {
         padding-bottom: 220px;
-        /* Space for bottom sheet */
+    }
+}
+
+/* Desktop: Normal flow positioning */
+@media (min-width: 1025px) {
+    .controls-area {
+        padding: var(--space-xl);
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .betting-ui {
+        gap: var(--space-xl);
+    }
+
+    .big-btn {
+        font-size: 1.1rem;
+        padding: 18px 50px;
     }
 }
