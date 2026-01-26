@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useDrag } from '@use-gesture/react';
 import { useUser } from '../context/UserContext';
 import { useBlackjack } from '../hooks/useBlackjack';
@@ -16,7 +16,6 @@ const Table = ({ minBet = 5 }) => {
     const {
         gameState,
         playerSeat,
-        bots,
         dealerHand,
         dealerScore,
         message,
@@ -26,13 +25,42 @@ const Table = ({ minBet = 5 }) => {
 
     const accuracy = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 100;
 
-    // Gestures
-    const bind = useDrag(({ movement: [mx, my], active, cancel }) => {
-        if (!active && Math.abs(mx) > 50 && gameState === 'PLAYING') {
-            if (mx > 50 || mx < -50) actions.stand(); // Swipe Horizontal = Stand
-            cancel();
+    // Enhanced Swipe Gestures
+    const bind = useDrag(({ movement: [mx, my], active, cancel, velocity: [vx] }) => {
+        if (!active && gameState === 'PLAYING') {
+            // Swipe Left = Stand
+            if (mx < -80 || vx < -0.5) {
+                actions.stand();
+                cancel();
+            }
+            // Swipe Right = Hit
+            else if (mx > 80 || vx > 0.5) {
+                actions.hit();
+                cancel();
+            }
         }
     });
+
+    // Keyboard Shortcuts
+    useEffect(() => {
+        const handleKeyPress = (e) => {
+            if (gameState !== 'PLAYING') return;
+
+            // Hit: H key or Space
+            if (e.key === 'h' || e.key === 'H' || e.key === ' ') {
+                e.preventDefault();
+                actions.hit();
+            }
+            // Stand: S key or Enter
+            else if (e.key === 's' || e.key === 'S' || e.key === 'Enter') {
+                e.preventDefault();
+                actions.stand();
+            }
+        };
+
+        window.addEventListener('keydown', handleKeyPress);
+        return () => window.removeEventListener('keydown', handleKeyPress);
+    }, [gameState, actions]);
 
     return (
         <div className="table-container" {...bind()}>
@@ -41,6 +69,13 @@ const Table = ({ minBet = 5 }) => {
                     ACCURACY: <span style={{ color: accuracy > 90 ? '#4CEDA7' : '#FFF' }}>{accuracy}%</span>
                 </div>
                 <div className="message-area">{message}</div>
+                <button
+                    className="help-btn"
+                    onClick={() => setShowHelp(true)}
+                    title="Game Rules"
+                >
+                    ?
+                </button>
             </div>
 
             {/* Dealer Zone */}
@@ -53,22 +88,9 @@ const Table = ({ minBet = 5 }) => {
                 />
             </div>
 
-            {/* Middle Row: Bots + Player */}
-            <div className="seats-row">
-                {/* Bot 1 */}
-                <div className="seat bot-seat">
-                    <Hand cards={bots[0].hand} label={bots[0].name} score={{ total: '?' }} />
-                    <div className="bot-chips">💰 {bots[0].bankroll}</div>
-                </div>
-
-                {/* Player (Center) */}
-                <div
-                    className="seat player-seat-main"
-                    onClick={() => {
-                        if (gameState === 'PLAYING') actions.hit();
-                    }}
-                    style={{ cursor: gameState === 'PLAYING' ? 'pointer' : 'default' }}
-                >
+            {/* Player Seat - Centered (No Bots) */}
+            <div className="player-area-centered">
+                <div className="seat player-seat-main">
                     <Hand
                         cards={playerSeat.hand}
                         score={null}
@@ -82,25 +104,19 @@ const Table = ({ minBet = 5 }) => {
                             if (newName) actions.changeName(newName);
                         }}
                     >
-                        ✎ Edit Name
+                        ✏️
                     </div>
                     <div className="player-stats">
                         <div className="bankroll">TOKENS: ₮{playerSeat.bankroll}</div>
                         <div className="current-bet">WAGER: ₮{playerSeat.bet}</div>
                     </div>
                 </div>
-
-                {/* Bot 2 */}
-                <div className="seat bot-seat">
-                    <Hand cards={bots[1].hand} label={bots[1].name} score={{ total: '?' }} />
-                    <div className="bot-chips">💰 {bots[1].bankroll}</div>
-                </div>
             </div>
 
-            {/* Bottom Controls Area */}
+            {/* Controls */}
             <div className="controls-area">
                 {gameState === 'BETTING' ? (
-                    <div className="betting-controls">
+                    <div className="betting-ui">
                         <div className="chips-row">
                             <Chip value={5} onClick={actions.placeBet} />
                             <Chip value={25} onClick={actions.placeBet} />
@@ -119,7 +135,7 @@ const Table = ({ minBet = 5 }) => {
                         gameState={gameState}
                         onHit={actions.hit}
                         onStand={actions.stand}
-                        onDeal={() => actions.deal()} // Fixed double 'actions' from original ref
+                        onDeal={() => actions.deal()}
                     />
                 )}
 
@@ -129,6 +145,17 @@ const Table = ({ minBet = 5 }) => {
                     </button>
                 )}
             </div>
+
+            {/* Help Modal */}
+            {showHelp && <HelpModal onClose={() => setShowHelp(false)} />}
+
+            {/* Game Result Overlay */}
+            {gameResult && (
+                <GameResultOverlay
+                    result={gameResult}
+                    onClose={() => setGameResult(null)}
+                />
+            )}
         </div>
     );
 };

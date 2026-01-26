@@ -60,6 +60,64 @@ const PlayerSearch = ({ currentUserId, onAddFriend }) => {
     );
 };
 
+const TopPlayers = ({ currentUserId, onAddFriend }) => {
+    const [topPlayers, setTopPlayers] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        loadTopPlayers();
+    }, []);
+
+    const loadTopPlayers = async () => {
+        const { supabase } = await import('../supabaseClient');
+        if (!supabase) {
+            setLoading(false);
+            return;
+        }
+
+        const { data, error } = await supabase
+            .from('game_stats')
+            .select('player_id, username, avatar, bankroll')
+            .order('bankroll', { ascending: false })
+            .limit(5);
+
+        if (!error && data) {
+            // Filter out current user
+            setTopPlayers(data.filter(p => p.player_id !== currentUserId));
+        }
+        setLoading(false);
+    };
+
+    if (loading) return null;
+    if (topPlayers.length === 0) return null;
+
+    return (
+        <section className="top-players-section">
+            <h2>🏆 Top Players</h2>
+            <div className="top-players-list">
+                {topPlayers.map((player, index) => (
+                    <div key={player.player_id} className="player-result top-player">
+                        <div className="rank-badge">#{index + 1}</div>
+                        <div className="player-info">
+                            <span className="player-avatar">{player.avatar || '😎'}</span>
+                            <div>
+                                <div className="player-name">{player.username}</div>
+                                <div className="player-bankroll">₮{player.bankroll}</div>
+                            </div>
+                        </div>
+                        <button
+                            className="add-btn"
+                            onClick={() => onAddFriend(player.player_id)}
+                        >
+                            + Add
+                        </button>
+                    </div>
+                ))}
+            </div>
+        </section>
+    );
+};
+
 const Friends = () => {
     const { user } = useUser();
     const [friends, setFriends] = useState([]);

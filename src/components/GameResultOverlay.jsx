@@ -1,8 +1,16 @@
-import React, { useState } from 'react';
+import React, { useEffect } from 'react';
 import './GameResultOverlay.css';
 
 const GameResultOverlay = ({ result, onClose }) => {
     if (!result) return null;
+
+    // Auto-dismiss after 2.5 seconds
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            onClose();
+        }, 2500);
+        return () => clearTimeout(timer);
+    }, [result, onClose]);
 
     const getResultDisplay = () => {
         switch (result.type) {
