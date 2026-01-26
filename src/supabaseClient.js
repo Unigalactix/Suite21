@@ -139,6 +139,36 @@ export const updateUsername = async (phone, newName) => {
     return null;
 }
 
+// 3b. Update Avatar
+export const updateAvatar = async (phone, newAvatar) => {
+    const changes = { avatar: newAvatar, updated_at: new Date().toISOString() };
+
+    if (supabase) {
+        try {
+            const { data, error } = await supabase
+                .from('game_stats')
+                .update(changes)
+                .eq('player_id', phone)
+                .select()
+                .single();
+
+            if (!error && data) {
+                saveLocalParams(phone, data);
+                return data;
+            }
+        } catch (err) {
+            console.warn(err);
+        }
+    }
+
+    const local = getLocalParams(phone);
+    if (local) {
+        const updated = { ...local, ...changes };
+        return saveLocalParams(phone, updated);
+    }
+    return null;
+}
+
 // 4. Save Session (Bankroll sync)
 export const saveGameSession = async (phone, bankroll) => {
     if (!phone) return;
@@ -206,7 +236,7 @@ export const sendFriendRequest = async (userId, friendId) => {
     }
 };
 
-// Get user's friends list
+// Get user's friends list (accepted only)
 export const getFriends = async (userId) => {
     if (!supabase) return [];
 
@@ -226,6 +256,30 @@ export const getFriends = async (userId) => {
         return data || [];
     } catch (err) {
         console.warn("Get friends error:", err);
+        return [];
+    }
+};
+
+// Get outgoing (sent) friend requests that are still pending
+export const getSentRequests = async (userId) => {
+    if (!supabase) return [];
+
+    try {
+        const { data, error } = await supabase
+            .from('friends')
+            .select(`
+                id,
+                friend_id,
+                status,
+                game_stats!friends_friend_id_fkey(username, avatar, player_id)
+            `)
+            .eq('user_id', userId)
+            .eq('status', 'pending');
+
+        if (error) throw error;
+        return data || [];
+    } catch (err) {
+        console.warn("Get sent requests error:", err);
         return [];
     }
 };

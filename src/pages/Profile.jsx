@@ -1,25 +1,78 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useUser } from '../context/UserContext';
 import CircularStat from '../components/CircularStat';
 import { getStakeSummary } from '../utils/localStats';
+import { updateUsername, updateAvatar } from '../supabaseClient';
 import './Profile.css';
 
-const Profile = () => {
-    const { user } = useUser();
-    const [tab, setTab] = useState('stats');
-    const [stakeStats, setStakeStats] = useState([]);
+const AVATAR_OPTIONS = ['😎', '🤖', '🦊', '👽', '👻', '🐱'];
 
+const Profile = () => {
+    const { user, updateUser } = useUser();
+    const [stakeStats, setStakeStats] = useState([]);
+    const [isEditing, setIsEditing] = useState(false);
+    const [editName, setEditName] = useState('');
+    const [editAvatar, setEditAvatar] = useState('');
+    const [saving, setSaving] = useState(false);
+
+    // Load stake stats initially and when the underlying localStorage data changes
     useEffect(() => {
-        if (user?.player_id) {
-            setStakeStats(getStakeSummary(user.player_id));
-        }
+        if (!user?.player_id) return;
+        setStakeStats(getStakeSummary(user.player_id));
+
+        const handler = (evt) => {
+            if (!evt.detail || evt.detail.playerId === user.player_id) {
+                setStakeStats(getStakeSummary(user.player_id));
+            }
+        };
+        window.addEventListener('suite21_stakes_updated', handler);
+        return () => window.removeEventListener('suite21_stakes_updated', handler);
     }, [user?.player_id]);
 
+    const aggregateStats = useMemo(() => {
+        let games = 0;
+        let wins = 0;
+        stakeStats.forEach((s) => {
+            games += s.hands || 0;
+            wins += s.wins || 0;
+        });
+        return { games, wins };
+    }, [stakeStats]);
+
+    useEffect(() => {
+        if (!user) return;
+        setEditName(user.username || '');
+        setEditAvatar(user.avatar || AVATAR_OPTIONS[0]);
+    }, [user]);
+
     const friendStats = [
-        { label: 'Games', value: user?.games_played || 0, icon: '🎮' },
-        { label: 'Wins', value: user?.games_won || 0, icon: '🏆' },
+        { label: 'Games', value: aggregateStats.games, icon: '🎮' },
+        { label: 'Wins', value: aggregateStats.wins, icon: '🏆' },
         { label: 'Bankroll', value: `₮${user?.bankroll || 0}`, icon: '💰' },
     ];
+
+    const handleSaveProfile = async () => {
+        if (!user?.player_id) return;
+        const cleanName = editName.trim() || 'Player';
+        let latest = { ...user, username: cleanName, avatar: editAvatar };
+        setSaving(true);
+        try {
+            if (cleanName !== user.username) {
+                const updated = await updateUsername(user.player_id, cleanName);
+                if (updated) latest = { ...latest, ...updated };
+            }
+            if (editAvatar !== user.avatar) {
+                const updated = await updateAvatar(user.player_id, editAvatar);
+                if (updated) latest = { ...latest, ...updated };
+            }
+        } catch (e) {
+            console.warn('Profile update error', e);
+        } finally {
+            setSaving(false);
+        }
+        updateUser(latest);
+        setIsEditing(false);
+    };
 
     return (
         <div className="profile-page">
@@ -29,7 +82,61 @@ const Profile = () => {
                     <div className="avatar-circle">{user?.avatar || '👤'}</div>
                     <div className="status-indicator"></div>
                 </div>
-                <div className="profile-name">{user?.username || 'Player'}</div>
+                {!isEditing ? (
+                    <>
+                        <div className="profile-name">{user?.username || 'Player'}</div>
+                        <button
+                            className="edit-profile-btn"
+                            onClick={() => setIsEditing(true)}
+                        >
+                            Edit Profile
+                        </button>
+                    </>
+                ) : (
+                    <div className="profile-edit-panel">
+                        <input
+                            type="text"
+                            className="profile-name-input"
+                            maxLength={20}
+                            value={editName}
+                            onChange={(e) => setEditName(e.target.value)}
+                            placeholder="Display name"
+                        />
+                        <div className="avatar-selector-inline">
+                            {AVATAR_OPTIONS.map((emoji) => (
+                                <button
+                                    key={emoji}
+                                    type="button"
+                                    className={`avatar-opt ${editAvatar === emoji ? 'selected' : ''}`}
+                                    onClick={() => setEditAvatar(emoji)}
+                                >
+                                    {emoji}
+                                </button>
+                            ))}
+                        </div>
+                        <div className="profile-edit-actions">
+                            <button
+                                className="btn-cancel-edit"
+                                type="button"
+                                onClick={() => {
+                                    setIsEditing(false);
+                                    setEditName(user?.username || '');
+                                    setEditAvatar(user?.avatar || AVATAR_OPTIONS[0]);
+                                }}
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                className="btn-save-edit"
+                                type="button"
+                                disabled={saving}
+                                onClick={handleSaveProfile}
+                            >
+                                {saving ? 'Saving…' : 'Save'}
+                            </button>
+                        </div>
+                    </div>
+                )}
             </div>
 
             {/* Stats Cards */}

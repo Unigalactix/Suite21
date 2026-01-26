@@ -60,6 +60,20 @@ export const useBlackjack = (user, updateUserBankroll, minBet = 5) => {
     // Force update trigger
     const [tick, setTick] = useState(0);
 
+    // Restore recent round history per player from localStorage
+    useEffect(() => {
+        if (!user || !user.player_id) return;
+        try {
+            const raw = localStorage.getItem(`suite21_rounds_${user.player_id}`);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) setRoundHistory(parsed);
+            }
+        } catch (e) {
+            console.warn('Failed to restore round history', e);
+        }
+    }, [user?.player_id]);
+
     const updateState = () => {
         setPlayerSeat({ ...engine.seats[0] });
         setBots([...engine.seats.slice(1)]);
@@ -353,16 +367,28 @@ export const useBlackjack = (user, updateUserBankroll, minBet = 5) => {
         else if (pScore.total < dScore.total) { soundManager.playBust(); setMessage("Dealer Wins."); }
         else setMessage("Push.");
 
-        // Update round history (client-side only, last 5 rounds)
+        // Update round history (persisted per player, last 20 rounds)
         if (playerRoundSummary) {
             setRoundHistory(prev => {
-                const next = [playerRoundSummary, ...prev];
-                return next.slice(0, 5);
+                const next = [playerRoundSummary, ...prev].slice(0, 20);
+                try {
+                    if (user && user.player_id) {
+                        localStorage.setItem(`suite21_rounds_${user.player_id}`, JSON.stringify(next));
+                    }
+                } catch (e) {
+                    console.warn('Failed to persist round history', e);
+                }
+                return next;
             });
 
             // Update local per-stake stats (no schema changes)
             if (user && user.player_id) {
                 addStakeResult(user.player_id, minBet, playerRoundSummary);
+                try {
+                    window.dispatchEvent(new CustomEvent('suite21_stakes_updated', { detail: { playerId: user.player_id } }));
+                } catch (e) {
+                    // ignore if window is unavailable
+                }
             }
         }
 

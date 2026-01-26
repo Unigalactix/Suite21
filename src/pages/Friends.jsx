@@ -1,35 +1,116 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
 import { useUser } from '../context/UserContext';
+import { supabase, searchPlayers, sendFriendRequest, getFriends, getPendingRequests, getSentRequests, acceptFriendRequest } from '../supabaseClient';
 import './Friends.css';
 
 const Friends = () => {
     const { user } = useUser();
-    const navigate = useNavigate();
 
-    // Mock friends data - replace with real data from Supabase
-    const friends = [
-        { id: 1, username: 'wendy_fox', avatar: '🦊', online: true, bankroll: 9300 },
-        { id: 2, username: 'aragondjoc', avatar: '🎮', online: true, bankroll: 8700 },
-        { id: 3, username: 'whywig', avatar: '👾', online: false, bankroll: 7200 },
-    ];
+    const [friends, setFriends] = useState([]);
+    const [incomingRequests, setIncomingRequests] = useState([]);
+    const [sentRequests, setSentRequests] = useState([]);
+    const [loading, setLoading] = useState(false);
 
-    const handleAddFriend = () => {
-        const username = prompt('Enter friend username:');
-        if (username) {
-            alert(`Friend request sent to ${username}!`);
-            // TODO: Implement actual friend request
+    const hasOnline = friends.some(f => f.online);
+
+    const loadData = async () => {
+        if (!user?.player_id || !supabase) return;
+        setLoading(true);
+        try {
+            const [friendsList, incoming, sent] = await Promise.all([
+                getFriends(user.player_id),
+                getPendingRequests(user.player_id),
+                getSentRequests(user.player_id)
+            ]);
+
+            setFriends(
+                (friendsList || []).map(f => ({
+                    id: f.id,
+                    username: f.game_stats?.username || f.friend_id,
+                    avatar: f.game_stats?.avatar || '👤',
+                    bankroll: f.game_stats?.bankroll ?? 0,
+                    online: true // TODO: hook up real presence later
+                }))
+            );
+
+            setIncomingRequests(incoming || []);
+            setSentRequests(sent || []);
+        } catch (err) {
+            console.warn('Friends load error', err);
+        } finally {
+            setLoading(false);
         }
     };
+
+    useEffect(() => {
+        loadData();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [user?.player_id]);
+
+    const handleAddFriend = async () => {
+        if (!user?.player_id || !supabase) {
+            alert('Friends require online mode.');
+            return;
+        }
+        const query = prompt('Enter friend username or phone:');
+        if (!query) return;
+
+        const results = await searchPlayers(query.trim());
+        if (!results.length) {
+            alert('No players found with that name/number.');
+            return;
+        }
+
+        const target = results[0];
+        if (target.player_id === user.player_id) {
+            alert('You cannot add yourself.');
+            return;
+        }
+
+        const created = await sendFriendRequest(user.player_id, target.player_id);
+        if (created) {
+            alert(`Friend request sent to ${target.username || target.player_id}!`);
+            loadData();
+        } else {
+            alert('Failed to send friend request.');
+        }
+    };
+
+    const handleAccept = async (req) => {
+        if (!user?.player_id || !supabase) return;
+        const ok = await acceptFriendRequest(user.player_id, req.user_id);
+        if (ok) {
+            await loadData();
+        } else {
+            alert('Could not accept request.');
+        }
+    };
+
+    if (!user) {
+        return (
+            <div className="friends-page">
+                <div className="empty-state">
+                    <div className="empty-icon">👥</div>
+                    <div className="empty-text">Login to manage friends</div>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="friends-page">
             <div className="friends-header">
                 <h1>Friends</h1>
-                <button className="add-friend-btn" onClick={handleAddFriend}>
+                <button className="add-friend-btn" onClick={handleAddFriend} disabled={loading || !supabase}>
                     + Add Friend
                 </button>
             </div>
+
+            {!supabase && (
+                <div className="offline-banner">
+                    Friends and requests are only available online.
+                </div>
+            )}
 
             <div className="friends-stats">
                 <div className="stat-box">
@@ -37,11 +118,53 @@ const Friends = () => {
                     <div className="stat-label">Friends</div>
                 </div>
                 <div className="stat-box">
-                    <div className="stat-value">{friends.filter(f => f.online).length}</div>
+                    <div className="stat-value">{hasOnline ? friends.filter(f => f.online).length : 0}</div>
                     <div className="stat-label">Online</div>
                 </div>
             </div>
 
+            {/* Incoming Requests */}
+            {incomingRequests.length > 0 && (
+                <div className="friends-section">
+                    <div className="list-header">Requests to You</div>
+                    {incomingRequests.map(req => (
+                        <div key={req.id} className="friend-card">
+                            <div className="friend-avatar">
+                                <div className="avatar-circle">{req.game_stats?.avatar || '👤'}</div>
+                            </div>
+                            <div className="friend-info">
+                                <div className="friend-name">{req.game_stats?.username || req.user_id}</div>
+                                <div className="friend-bankroll">Request · {req.status}</div>
+                            </div>
+                            <div className="friend-actions">
+                                <button className="challenge-btn" onClick={() => handleAccept(req)}>
+                                    Accept
+                                </button>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            )}
+
+            {/* Sent Requests */}
+            {sentRequests.length > 0 && (
+                <div className="friends-section">
+                    <div className="list-header">Requests You Sent</div>
+                    {sentRequests.map(req => (
+                        <div key={req.id} className="friend-card">
+                            <div className="friend-avatar">
+                                <div className="avatar-circle">{req.game_stats?.avatar || '👤'}</div>
+                            </div>
+                            <div className="friend-info">
+                                <div className="friend-name">{req.game_stats?.username || req.friend_id}</div>
+                                <div className="friend-bankroll">Status · {req.status}</div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            )}
+
+            {/* Friends List */}
             <div className="friends-list">
                 <div className="list-header">All Friends</div>
                 {friends.map(friend => (
@@ -52,27 +175,17 @@ const Friends = () => {
                         </div>
                         <div className="friend-info">
                             <div className="friend-name">{friend.username}</div>
-                            <div className="friend-bankroll">₮{friend.bankroll.toLocaleString()}</div>
-                        </div>
-                        <div className="friend-actions">
-                            {friend.online && (
-                                <button
-                                    className="challenge-btn"
-                                    onClick={() => alert('Challenge feature coming soon!')}
-                                >
-                                    Challenge
-                                </button>
-                            )}
+                            <div className="friend-bankroll">₮{friend.bankroll?.toLocaleString()}</div>
                         </div>
                     </div>
                 ))}
             </div>
 
-            {friends.length === 0 && (
+            {friends.length === 0 && incomingRequests.length === 0 && sentRequests.length === 0 && (
                 <div className="empty-state">
                     <div className="empty-icon">👥</div>
-                    <div className="empty-text">No friends yet</div>
-                    <button className="add-friend-btn" onClick={handleAddFriend}>
+                    <div className="empty-text">No friends or requests yet</div>
+                    <button className="add-friend-btn" onClick={handleAddFriend} disabled={!supabase}>
                         Add your first friend
                     </button>
                 </div>

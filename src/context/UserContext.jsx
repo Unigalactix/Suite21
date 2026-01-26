@@ -25,9 +25,33 @@ export const UserProvider = ({ children }) => {
     }, []);
 
     const login = (profile) => {
-        setUser(profile);
-        saveLocalParams(profile.player_id, profile); // sync local
-        localStorage.setItem('suite21_last_user', profile.player_id);
+        // Merge with any local cached profile to avoid resetting bankroll/points
+        const localCached = getLocalParams(profile.player_id) || {};
+        const mergedBankroll = Math.max(
+            profile.bankroll ?? 0,
+            localCached.bankroll ?? 0
+        );
+
+        const mergedProfile = {
+            ...localCached,
+            ...profile,
+            bankroll: mergedBankroll,
+        };
+
+        setUser(mergedProfile);
+        saveLocalParams(mergedProfile.player_id, mergedProfile); // sync local
+        localStorage.setItem('suite21_last_user', mergedProfile.player_id);
+
+        // Ensure cloud copy also keeps highest bankroll, never down-resets
+        if (supabase && !mergedProfile.player_id.startsWith('guest_')) {
+            if (typeof profile.bankroll === 'number' && mergedBankroll > profile.bankroll) {
+                supabase
+                    .from('game_stats')
+                    .update({ bankroll: mergedBankroll })
+                    .eq('player_id', mergedProfile.player_id)
+                    .then();
+            }
+        }
     };
 
     const logout = () => {

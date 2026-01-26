@@ -18,16 +18,16 @@
     display: flex;
     flex-direction: row;
     position: relative;
-    height: 112px;
-    /* Card height */
-    min-width: 80px;
+    height: 126px;
+    /* Match base card height */
+    min-width: 90px;
     /* Single card width */
 }
 
 .card-wrapper {
     position: relative;
-    margin-left: -40px;
-    /* Overlap by 50% for nice fanning */
+    margin-left: -36px;
+    /* Slightly less overlap so larger cards stay readable on mobile */
 }
 
 .card-wrapper:first-child {
@@ -73,5 +73,16 @@
 
     .card-wrapper:first-child {
         margin-left: 0;
+    }
+}
+
+/* Small phones: adjust fan spacing for bigger cards */
+@media (max-width: 480px) {
+    .hand-cards {
+        height: 140px;
+    }
+
+    .card-wrapper {
+        margin-left: -30px;
     }
 }
