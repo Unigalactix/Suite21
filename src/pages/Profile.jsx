@@ -3,17 +3,20 @@ import { useUser } from '../context/UserContext';
 import CircularStat from '../components/CircularStat';
 import { getStakeSummary } from '../utils/localStats';
 import { updateUsername, updateAvatar } from '../supabaseClient';
+import Heatmap from '../components/Heatmap';
+import { getRecentOpponents } from '../utils/recentActivity';
 import './Profile.css';
 
 const AVATAR_OPTIONS = ['😎', '🤖', '🦊', '👽', '👻', '🐱'];
 
 const Profile = () => {
-    const { user, updateUser } = useUser();
+    const { user, updateUser, logout } = useUser();
     const [stakeStats, setStakeStats] = useState([]);
     const [isEditing, setIsEditing] = useState(false);
     const [editName, setEditName] = useState('');
     const [editAvatar, setEditAvatar] = useState('');
     const [saving, setSaving] = useState(false);
+    const [recentOpponents, setRecentOpponents] = useState([]);
 
     // Load stake stats initially and when the underlying localStorage data changes
     useEffect(() => {
@@ -27,6 +30,19 @@ const Profile = () => {
         };
         window.addEventListener('suite21_stakes_updated', handler);
         return () => window.removeEventListener('suite21_stakes_updated', handler);
+    }, [user?.player_id]);
+
+    useEffect(() => {
+        if (!user?.player_id) {
+            setRecentOpponents([]);
+            return;
+        }
+        try {
+            setRecentOpponents(getRecentOpponents(user.player_id));
+        } catch (e) {
+            console.warn('Failed to load recent opponents', e);
+            setRecentOpponents([]);
+        }
     }, [user?.player_id]);
 
     const aggregateStats = useMemo(() => {
@@ -85,12 +101,21 @@ const Profile = () => {
                 {!isEditing ? (
                     <>
                         <div className="profile-name">{user?.username || 'Player'}</div>
-                        <button
-                            className="edit-profile-btn"
-                            onClick={() => setIsEditing(true)}
-                        >
-                            Edit Profile
-                        </button>
+                        <div className="profile-header-actions">
+                            <button
+                                className="edit-profile-btn"
+                                onClick={() => setIsEditing(true)}
+                            >
+                                Edit Profile
+                            </button>
+                            <button
+                                className="logout-btn"
+                                type="button"
+                                onClick={logout}
+                            >
+                                Logout
+                            </button>
+                        </div>
                     </>
                 ) : (
                     <div className="profile-edit-panel">
@@ -158,14 +183,22 @@ const Profile = () => {
                 <div className="circular-stats">
                     <CircularStat
                         label="Win"
-                        percentage={user?.games_played > 0 ? Math.round((user.games_won / user.games_played) * 100) : 0}
+                        percentage={aggregateStats.games > 0 ? Math.round((aggregateStats.wins / aggregateStats.games) * 100) : 0}
                         size={120}
                     />
                     <CircularStat
                         label="Loss"
-                        percentage={user?.games_played > 0 ? Math.round(((user.games_played - user.games_won) / user.games_played) * 100) : 0}
+                        percentage={aggregateStats.games > 0 ? Math.round(((aggregateStats.games - aggregateStats.wins) / aggregateStats.games) * 100) : 0}
                         size={120}
                     />
+                </div>
+            </div>
+
+            {/* Decision Heatmap Preview */}
+            <div className="section-statistics">
+                <div className="section-title">Decision heatmap</div>
+                <div className="heatmap-preview">
+                    <Heatmap />
                 </div>
             </div>
 
@@ -180,6 +213,23 @@ const Profile = () => {
                                     <span>{s.hands} hands</span>
                                     <span>{s.winRate}% win</span>
                                     <span className="stake-profit">{s.netProfit >= 0 ? '+' : '-'}₮{Math.abs(s.netProfit)}</span>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
+
+            {recentOpponents.length > 0 && (
+                <div className="section-statistics">
+                    <div className="section-title">Recent opponents</div>
+                    <div className="recent-opponents-list">
+                        {recentOpponents.slice(0, 5).map((opponent) => (
+                            <div key={opponent.id} className="recent-opponent-row">
+                                <div className="recent-opponent-avatar">{opponent.avatar || '😎'}</div>
+                                <div className="recent-opponent-info">
+                                    <div className="recent-opponent-name">{opponent.name || 'Player'}</div>
+                                    <div className="recent-opponent-meta">Recently played</div>
                                 </div>
                             </div>
                         ))}

@@ -1,11 +1,36 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
 import { supabase } from '../supabaseClient';
+import { getDailyGoals, claimDailyGoal } from '../utils/dailyGoals';
 import './Lobby.css';
 
 const Lobby = () => {
-    const { user } = useUser();
+    const { user, updateBankroll } = useUser();
+    const [dailyGoals, setDailyGoals] = useState([]);
+
+    useEffect(() => {
+        if (user && user.player_id) {
+            try {
+                setDailyGoals(getDailyGoals(user.player_id));
+            } catch (e) {
+                console.warn('Failed to load daily goals', e);
+                setDailyGoals([]);
+            }
+        } else {
+            setDailyGoals([]);
+        }
+    }, [user?.player_id]);
+
+    const handleClaimGoal = (goalId) => {
+        if (!user || !user.player_id) return;
+        const result = claimDailyGoal(user.player_id, goalId);
+        if (!result) return;
+        setDailyGoals(result.goals || []);
+        if (result.reward && result.reward > 0) {
+            updateBankroll(result.reward);
+        }
+    };
 
     const tables = [
         { id: 1, name: 'Cash Games', desc: 'Play against real opponents', minBet: 5, color: '#4ade80' },
@@ -26,6 +51,49 @@ const Lobby = () => {
                 <div className="balance-amount">{user?.bankroll?.toLocaleString() || '0'}</div>
                 <div className="balance-label">Tokens</div>
             </div>
+
+            {/* Daily Goals */}
+            {user && dailyGoals && dailyGoals.length > 0 && (
+                <div className="daily-goals">
+                    <div className="section-header">
+                        <span>Daily goals</span>
+                    </div>
+                    <div className="daily-goals-list">
+                        {dailyGoals.map((goal) => {
+                            const isClaimable = goal.completed && !goal.claimed;
+                            const progressValue = Math.min(goal.progress || 0, goal.target || 0);
+                            const isNet = goal.type === 'net';
+                            return (
+                                <div key={goal.id} className="daily-goal-card">
+                                    <div className="daily-goal-main">
+                                        <div className="daily-goal-title">{goal.title}</div>
+                                        <div className="daily-goal-progress-text">
+                                            {isNet
+                                                ? `₮${progressValue} / ₮${goal.target}`
+                                                : `${progressValue} / ${goal.target}`}
+                                        </div>
+                                        <div className="daily-goal-reward">Reward: ₮{goal.reward}</div>
+                                    </div>
+                                    <div className="daily-goal-actions">
+                                        {isClaimable ? (
+                                            <button
+                                                className="daily-goal-claim-btn"
+                                                onClick={() => handleClaimGoal(goal.id)}
+                                            >
+                                                Claim
+                                            </button>
+                                        ) : goal.claimed ? (
+                                            <span className="daily-goal-claimed">Claimed</span>
+                                        ) : (
+                                            <span className="daily-goal-status">In progress</span>
+                                        )}
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            )}
 
             {/* Game Modes */}
             <div className="game-modes">

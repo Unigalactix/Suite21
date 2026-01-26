@@ -9,6 +9,7 @@ const Settings = () => {
     const navigate = useNavigate();
     const [sound, setSound] = useState(settingsManager.get('sound'));
     const [vibration, setVibration] = useState(settingsManager.get('vibration'));
+    const [preset, setPreset] = useState(settingsManager.get('soundPreset') || 'balanced');
 
     // Save to localStorage when toggles change
     useEffect(() => {
@@ -18,6 +19,25 @@ const Settings = () => {
     useEffect(() => {
         settingsManager.set('vibration', vibration);
     }, [vibration]);
+
+    useEffect(() => {
+        settingsManager.set('soundPreset', preset);
+        // Apply simple mapping to sound/vibration
+        if (preset === 'silent') {
+            setSound(false);
+            setVibration(false);
+        } else if (preset === 'subtle') {
+            setSound(true);
+            setVibration(false);
+        } else if (preset === 'loud') {
+            setSound(true);
+            setVibration(true);
+        } else {
+            // balanced
+            setSound(true);
+            setVibration(true);
+        }
+    }, [preset]);
 
     const menuItems = [
         { label: 'Username', value: user?.username || 'Player', action: () => { } },
@@ -74,6 +94,20 @@ const Settings = () => {
             <div className="settings-content">
                 {/* Toggle Settings */}
                 <div className="settings-section">
+                    <div className="setting-item">
+                        <span className="setting-label">Sound Preset</span>
+                        <select
+                            className="preset-select"
+                            value={preset}
+                            onChange={(e) => setPreset(e.target.value)}
+                        >
+                            <option value="balanced">Balanced</option>
+                            <option value="loud">Loud</option>
+                            <option value="subtle">Subtle</option>
+                            <option value="silent">Silent</option>
+                        </select>
+                    </div>
+
                     <div className="setting-item">
                         <span className="setting-label">Sound</span>
                         <label className="toggle-switch">

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useUser } from '../context/UserContext';
 import { supabase, searchPlayers, sendFriendRequest, getFriends, getPendingRequests, getSentRequests, acceptFriendRequest } from '../supabaseClient';
+import FriendProfileModal from '../components/FriendProfileModal';
 import './Friends.css';
 
 const Friends = () => {
@@ -10,6 +11,7 @@ const Friends = () => {
     const [incomingRequests, setIncomingRequests] = useState([]);
     const [sentRequests, setSentRequests] = useState([]);
     const [loading, setLoading] = useState(false);
+    const [selectedFriendId, setSelectedFriendId] = useState(null);
 
     const hasOnline = friends.some(f => f.online);
 
@@ -26,9 +28,9 @@ const Friends = () => {
             setFriends(
                 (friendsList || []).map(f => ({
                     id: f.id,
-                    username: f.game_stats?.username || f.friend_id,
-                    avatar: f.game_stats?.avatar || '👤',
-                    bankroll: f.game_stats?.bankroll ?? 0,
+                    username: f.friend_id,
+                    avatar: '👤',
+                    bankroll: 0,
                     online: true // TODO: hook up real presence later
                 }))
             );
@@ -130,10 +132,10 @@ const Friends = () => {
                     {incomingRequests.map(req => (
                         <div key={req.id} className="friend-card">
                             <div className="friend-avatar">
-                                <div className="avatar-circle">{req.game_stats?.avatar || '👤'}</div>
+                                <div className="avatar-circle">👤</div>
                             </div>
                             <div className="friend-info">
-                                <div className="friend-name">{req.game_stats?.username || req.user_id}</div>
+                                <div className="friend-name">{req.user_id}</div>
                                 <div className="friend-bankroll">Request · {req.status}</div>
                             </div>
                             <div className="friend-actions">
@@ -153,10 +155,10 @@ const Friends = () => {
                     {sentRequests.map(req => (
                         <div key={req.id} className="friend-card">
                             <div className="friend-avatar">
-                                <div className="avatar-circle">{req.game_stats?.avatar || '👤'}</div>
+                                <div className="avatar-circle">👤</div>
                             </div>
                             <div className="friend-info">
-                                <div className="friend-name">{req.game_stats?.username || req.friend_id}</div>
+                                <div className="friend-name">{req.friend_id}</div>
                                 <div className="friend-bankroll">Status · {req.status}</div>
                             </div>
                         </div>
@@ -168,7 +170,7 @@ const Friends = () => {
             <div className="friends-list">
                 <div className="list-header">All Friends</div>
                 {friends.map(friend => (
-                    <div key={friend.id} className="friend-card">
+                    <div key={friend.id} className="friend-card" onClick={() => setSelectedFriendId(friend.username)}>
                         <div className="friend-avatar">
                             <div className="avatar-circle">{friend.avatar}</div>
                             {friend.online && <div className="online-dot"></div>}
@@ -189,6 +191,14 @@ const Friends = () => {
                         Add your first friend
                     </button>
                 </div>
+            )}
+
+            {/* Friend Profile Modal */}
+            {selectedFriendId && (
+                <FriendProfileModal
+                    friendId={selectedFriendId}
+                    onClose={() => setSelectedFriendId(null)}
+                />
             )}
         </div>
     );

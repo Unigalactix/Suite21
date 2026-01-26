@@ -30,6 +30,69 @@
     letter-spacing: 1px;
 }
 
+/* Daily Goals */
+.daily-goals {
+    margin-bottom: var(--space-xl);
+}
+
+.daily-goals-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.daily-goal-card {
+    background: var(--bg-elevated);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.daily-goal-main {
+    flex: 1;
+}
+
+.daily-goal-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.daily-goal-progress-text {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.daily-goal-reward {
+    font-size: 0.8rem;
+    color: var(--brand-gold);
+    margin-top: 2px;
+}
+
+.daily-goal-actions {
+    display: flex;
+    align-items: center;
+}
+
+.daily-goal-claim-btn {
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    border: none;
+    background: var(--brand-gold);
+    color: #000;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.daily-goal-claimed,
+.daily-goal-status {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
 /* Game Modes */
 .game-modes {
     display: flex;

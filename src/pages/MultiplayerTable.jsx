@@ -5,6 +5,7 @@ import { getRoomPlayers } from '../supabaseClient';
 import { useMultiplayerBlackjack } from '../hooks/useMultiplayerBlackjack';
 import Hand from '../components/Hand';
 import Card from '../components/Card';
+import { addRecentOpponents } from '../utils/recentActivity';
 import './MultiplayerTable.css';
 
 const MultiplayerTable = () => {
@@ -37,6 +38,17 @@ const MultiplayerTable = () => {
     if (!user) return <div>Please log in.</div>;
 
     const isHost = players[0]?.player_id === user.player_id;
+
+    React.useEffect(() => {
+        if (gameState === 'RESOLUTION' && user && user.player_id && players && players.length > 1) {
+            const others = players.filter(p => p.player_id !== user.player_id);
+            try {
+                addRecentOpponents(user.player_id, others);
+            } catch (e) {
+                console.warn('Failed to update recent opponents', e);
+            }
+        }
+    }, [gameState, user?.player_id, players]);
     const myHand = playerHands[user.player_id];
 
     return (
@@ -116,9 +128,14 @@ const MultiplayerTable = () => {
                 )}
 
                 {gameState === 'RESOLUTION' && isHost && (
-                    <button className="big-btn" onClick={() => navigate(`/room/${roomId}`)}>
-                        BACK TO LOBBY
-                    </button>
+                    <>
+                        <button className="big-btn" onClick={actions.startGame}>
+                            REMATCH
+                        </button>
+                        <button className="big-btn" onClick={() => navigate(`/room/${roomId}`)}>
+                            BACK TO LOBBY
+                        </button>
+                    </>
                 )}
 
                 {gameState === 'PLAYING' && !isMyTurn && (

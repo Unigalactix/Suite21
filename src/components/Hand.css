@@ -27,7 +27,7 @@
 .card-wrapper {
     position: relative;
     margin-left: -36px;
-    /* Slightly less overlap so larger cards stay readable on mobile */
+    /* Slightly less overlap so larger cards stay readable */
 }
 
 .card-wrapper:first-child {
@@ -75,14 +75,14 @@
         margin-left: 0;
     }
 }
-
-/* Small phones: adjust fan spacing for bigger cards */
-@media (max-width: 480px) {
+/* Phones: match larger card height and keep fan compact */
+@media (max-width: 768px) {
     .hand-cards {
-        height: 140px;
+        height: 154px;
+        min-width: 110px;
     }
 
     .card-wrapper {
-        margin-left: -30px;
+        margin-left: -42px;
     }
 }

@@ -237,18 +237,14 @@ export const sendFriendRequest = async (userId, friendId) => {
 };
 
 // Get user's friends list (accepted only)
+// Keep query simple and independent of foreign key constraint names
 export const getFriends = async (userId) => {
     if (!supabase) return [];
 
     try {
         const { data, error } = await supabase
             .from('friends')
-            .select(`
-                id,
-                friend_id,
-                status,
-                game_stats!friends_friend_id_fkey(username, avatar, player_id)
-            `)
+            .select('id, user_id, friend_id, status')
             .eq('user_id', userId)
             .eq('status', 'accepted');
 
@@ -267,12 +263,7 @@ export const getSentRequests = async (userId) => {
     try {
         const { data, error } = await supabase
             .from('friends')
-            .select(`
-                id,
-                friend_id,
-                status,
-                game_stats!friends_friend_id_fkey(username, avatar, player_id)
-            `)
+            .select('id, user_id, friend_id, status')
             .eq('user_id', userId)
             .eq('status', 'pending');
 
@@ -284,19 +275,14 @@ export const getSentRequests = async (userId) => {
     }
 };
 
-// Get pending friend requests
+// Get pending friend requests (incoming)
 export const getPendingRequests = async (userId) => {
     if (!supabase) return [];
 
     try {
         const { data, error } = await supabase
             .from('friends')
-            .select(`
-                id,
-                user_id,
-                status,
-                game_stats!friends_user_id_fkey(username, avatar, player_id)
-            `)
+            .select('id, user_id, friend_id, status')
             .eq('friend_id', userId)
             .eq('status', 'pending');
 
@@ -575,6 +561,25 @@ export const getTodayStats = async (playerId) => {
     } catch (err) {
         console.error('Get today stats error:', err);
         return null;
+    }
+};
+
+// Simple presence check: is player currently seated in any active room?
+export const isPlayerOnlineInRoom = async (playerId) => {
+    if (!supabase || !playerId) return false;
+
+    try {
+        const { data, error } = await supabase
+            .from('room_players')
+            .select('room_id')
+            .eq('player_id', playerId)
+            .limit(1);
+
+        if (error) throw error;
+        return !!(data && data.length > 0);
+    } catch (err) {
+        console.warn('Presence check error', err);
+        return false;
     }
 };
 

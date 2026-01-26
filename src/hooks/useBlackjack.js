@@ -4,6 +4,7 @@ import { soundManager } from '../engine/SoundManager';
 import { saveGameSession, getProfile, createProfile, updateUsername } from '../supabaseClient';
 import { getOptimalMove, getFeedback } from '../engine/BasicStrategy';
 import { addStakeResult } from '../utils/localStats';
+import { updateDailyGoalsOnRound } from '../utils/dailyGoals';
 
 const engine = new BlackjackEngine();
 
@@ -59,6 +60,18 @@ export const useBlackjack = (user, updateUserBankroll, minBet = 5) => {
 
     // Force update trigger
     const [tick, setTick] = useState(0);
+
+    // Keep engine's main seat in sync with the logged-in user bankroll
+    useEffect(() => {
+        if (!user || !user.player_id) return;
+        engine.seats[0].id = user.player_id;
+        engine.seats[0].name = user.username || 'You';
+        if (typeof user.bankroll === 'number') {
+            engine.seats[0].bankroll = user.bankroll;
+        }
+        updateState();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [user?.player_id, user?.bankroll, user?.username]);
 
     // Restore recent round history per player from localStorage
     useEffect(() => {
@@ -389,6 +402,9 @@ export const useBlackjack = (user, updateUserBankroll, minBet = 5) => {
                 } catch (e) {
                     // ignore if window is unavailable
                 }
+
+                // Update daily goals progress
+                updateDailyGoalsOnRound(user.player_id, playerRoundSummary);
             }
         }
 

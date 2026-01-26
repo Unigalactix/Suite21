@@ -21,6 +21,8 @@ const Table = ({ minBet = 5 }) => {
     const { settings, updateSetting } = useSettings();
     const [showHelp, setShowHelp] = useState(false);
     const [gameResult, setGameResult] = useState(null);
+    const [showSessionSummary, setShowSessionSummary] = useState(false);
+    const [sessionSummary, setSessionSummary] = useState(null);
     const {
         gameState,
         playerSeat,
@@ -36,6 +38,34 @@ const Table = ({ minBet = 5 }) => {
 
     const accuracy = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 100;
     const [showGuidedHand, setShowGuidedHand] = useState(!settings?.hasSeenGuidedHand);
+
+    const handleLeaveTable = () => {
+        if (!roundHistory || roundHistory.length === 0) {
+            navigate('/');
+            return;
+        }
+
+        let wins = 0;
+        let losses = 0;
+        let pushes = 0;
+        let net = 0;
+
+        roundHistory.forEach((h) => {
+            if (h.result === 'WIN' || h.result === 'BLACKJACK') wins++;
+            else if (h.result === 'PUSH') pushes++;
+            else losses++;
+            if (typeof h.delta === 'number') net += h.delta;
+        });
+
+        setSessionSummary({
+            hands: roundHistory.length,
+            wins,
+            losses,
+            pushes,
+            net,
+        });
+        setShowSessionSummary(true);
+    };
 
     // Detect game end and show result overlay
     useEffect(() => {
@@ -116,7 +146,7 @@ const Table = ({ minBet = 5 }) => {
             <div className="table-top-bar">
                 <button
                     className="leave-table-btn"
-                    onClick={() => navigate('/')}
+                    onClick={handleLeaveTable}
                 >
                     Leave table
                 </button>
@@ -266,6 +296,46 @@ const Table = ({ minBet = 5 }) => {
                 <div className="achievement-toast">
                     <div className="achievement-title">{latestAchievement.title}</div>
                     <div className="achievement-desc">{latestAchievement.description}</div>
+                </div>
+            )}
+
+            {/* Session Summary Modal */}
+            {showSessionSummary && sessionSummary && (
+                <div className="session-summary-backdrop">
+                    <div className="session-summary-card">
+                        <div className="session-summary-title">Session summary</div>
+                        <div className="session-summary-row">
+                            <span>Hands played</span>
+                            <span>{sessionSummary.hands}</span>
+                        </div>
+                        <div className="session-summary-row">
+                            <span>Wins</span>
+                            <span>{sessionSummary.wins}</span>
+                        </div>
+                        <div className="session-summary-row">
+                            <span>Losses</span>
+                            <span>{sessionSummary.losses}</span>
+                        </div>
+                        <div className="session-summary-row">
+                            <span>Pushes</span>
+                            <span>{sessionSummary.pushes}</span>
+                        </div>
+                        <div className="session-summary-row session-summary-net">
+                            <span>Net tokens</span>
+                            <span className={sessionSummary.net >= 0 ? 'positive' : 'negative'}>
+                                {sessionSummary.net >= 0 ? `+₮${sessionSummary.net}` : `-₮${Math.abs(sessionSummary.net)}`}
+                            </span>
+                        </div>
+                        <button
+                            className="big-btn session-summary-close"
+                            onClick={() => {
+                                setShowSessionSummary(false);
+                                navigate('/');
+                            }}
+                        >
+                            Close & leave table
+                        </button>
+                    </div>
                 </div>
             )}
         </div>

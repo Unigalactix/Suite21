@@ -7,6 +7,7 @@ class SettingsManager {
         this.defaults = {
             sound: true,
             vibration: true,
+            soundPreset: 'balanced', // balanced | loud | subtle | silent
             theme: 'dark',
             hasSeenGuidedHand: false,
         };

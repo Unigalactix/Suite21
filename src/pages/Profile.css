@@ -43,6 +43,13 @@
     color: var(--text-primary);
 }
 
+.profile-header-actions {
+    margin-top: var(--space-sm);
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
 .edit-profile-btn {
     margin-top: var(--space-sm);
     padding: 6px 12px;
@@ -118,6 +125,16 @@
 .btn-save-edit {
     background: var(--accent-green);
     color: #000;
+}
+
+.logout-btn {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-subtle);
+    background: transparent;
+    color: var(--accent-red);
+    cursor: pointer;
 }
 
 /* Stats Cards */
@@ -288,4 +305,47 @@
 
 .stake-profit {
     font-family: var(--font-mono);
+}
+
+.heatmap-preview {
+    margin-top: var(--space-sm);
+}
+
+.recent-opponents-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.recent-opponent-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: var(--bg-surface);
+    border-radius: var(--radius-md);
+}
+
+.recent-opponent-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-elevated);
+}
+
+.recent-opponent-info {
+    flex: 1;
+}
+
+.recent-opponent-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.recent-opponent-meta {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
 }
