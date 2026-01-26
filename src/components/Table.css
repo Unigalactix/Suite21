@@ -6,33 +6,78 @@
     background-color: #000;
     color: #FFF;
     font-family: var(--font-sans);
+    justify-content: space-between;
+    /* Even vertical distribution */
 }
 
 .table-header {
-    height: 60px;
     display: flex;
-    align-items: center;
     justify-content: center;
-    font-weight: 500;
-    font-size: 0.9rem;
-    opacity: 0.8;
+    align-items: center;
+    padding: var(--space-md);
+    min-height: 60px;
+    position: relative;
     border-bottom: 1px solid #111;
 }
 
+.help-btn {
+    position: absolute;
+    right: 20px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--bg-elevated);
+    border: 1px solid #333;
+    color: #888;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.help-btn:hover {
+    border-color: #666;
+    color: #fff;
+    background: var(--bg-surface);
+}
+
+.message-area {
+    font-size: 1rem;
+    color: #888;
+    text-align: center;
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    /* Take remaining space for perfect centering */
+}
+
 .dealer-zone {
-    flex: 0 0 180px;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding-top: 20px;
+    padding: var(--space-lg) 0;
+    min-height: 120px;
 }
 
-/* Middle Layout */
+.player-area-centered {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--space-lg) 0;
+    flex: 1;
+    min-height: 180px;
+}
+
+/* Middle Layout - OLD (for multiplayer with bots) */
 .seats-row {
     flex: 1;
     display: flex;
     justify-content: center;
-    /* Centered player focus */
     align-items: center;
     gap: 20px;
     position: relative;
@@ -61,58 +106,71 @@
     right: 20px;
 }
 
-
 .player-seat-main {
     z-index: 10;
     transform: scale(1.0);
-    /* True size */
 }
 
-/* Minimal Stats */
+/* Player Stats - IMPROVED ALIGNMENT */
 .player-stats {
-    margin-top: 20px;
-    text-align: center;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    letter-spacing: 1px;
-}
-
-.bankroll,
-.current-bet {
-    color: #888;
-}
-
-.player-stats .bankroll span,
-.player-stats .current-bet span {
-    color: #FFF;
-}
-
-/* Controls - Floating Island at bottom */
-.controls-area {
-    min-height: 200px;
     display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding-bottom: 40px;
-    background: linear-gradient(to top, #000 80%, transparent);
+    gap: 20px;
+    justify-content: center;
+    margin-top: 12px;
+    font-size: 0.75rem;
+    color: #666;
+    font-family: var(--font-mono);
 }
 
-.betting-controls {
+.player-stats .bankroll,
+.player-stats .current-bet {
+    letter-spacing: 0.5px;
+}
+
+/* Change name button */
+.change-name-btn {
+    margin-top: 8px;
+    font-size: 0.7rem;
+    color: #666;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.change-name-btn:hover {
+    color: #fff;
+}
+
+/* Controls Area - IMPROVED BALANCE */
+.controls-area {
+    padding: var(--space-lg) var(--space-md);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 30px;
+    gap: var(--space-md);
+    min-height: 200px;
+    justify-content: center;
+    /* Center controls vertically */
+}
+
+.betting-ui {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+    width: 100%;
 }
 
 .chips-row {
     display: flex;
     gap: 12px;
+    justify-content: center;
 }
 
 .bet-actions {
     display: flex;
     gap: 30px;
     align-items: center;
+    justify-content: center;
 }
 
 /* Typography Buttons */
@@ -124,6 +182,7 @@
     text-transform: uppercase;
     letter-spacing: 2px;
     cursor: pointer;
+    transition: color var(--speed-fast);
 }
 
 .btn-text:hover {
@@ -137,14 +196,12 @@
     font-weight: 600;
     font-size: 0.9rem;
     padding: 16px 40px;
-    border-radius: 99px;
+    border-radius: var(--radius-pill);
     border: none;
     cursor: pointer;
     letter-spacing: 1px;
-    transition: all 0.15s ease;
-    box-shadow: 0 4px 0 #ccc, 0 8px 20px rgba(0, 0, 0, 0.3);
-    position: relative;
-    top: 0;
+    transition: all var(--speed-base);
+    box-shadow: var(--shadow-lg);
 }
 
 .big-btn:disabled {
@@ -153,23 +210,33 @@
 }
 
 .big-btn:hover:not(:disabled) {
-    box-shadow: 0 6px 0 #ccc, 0 12px 24px rgba(0, 0, 0, 0.4);
-    top: -2px;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #aaa, 0 12px 24px rgba(0, 0, 0, 0.4);
 }
 
 .big-btn:active:not(:disabled) {
     transform: translateY(2px);
-    box-shadow: 0 2px 0 #aaa, 0 4px 12px rgba(0, 0, 0, 0.2);
-    top: 2px;
+    box-shadow: 0 2px 0 #ccc, 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-.change-name-btn {
-    font-size: 0.7rem;
-    color: #333;
-    margin-top: 10px;
-    cursor: pointer;
-}
+/* Mobile Responsive */
+@media (max-width: 500px) {
+    .controls-area {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--bg-elevated);
+        border-top: 1px solid #333;
+        padding: 20px;
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.5);
+        z-index: 100;
+        min-height: auto;
+    }
 
-.change-name-btn:hover {
-    color: #666;
+    .player-area-centered {
+        padding-bottom: 220px;
+        /* Space for bottom sheet */
+    }
 }
