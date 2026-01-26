@@ -1,68 +1,188 @@
-.lobby-container {
-    padding: 20px;
-    max-width: 600px;
-    margin: 0 auto;
+.lobby-page {
+    padding: var(--space-lg);
+    padding-bottom: 100px;
+    /* Space for nav */
 }
 
-.lobby-header {
-    margin-bottom: 30px;
+/* Balance Header */
+.balance-header {
     text-align: center;
+    padding: var(--space-xl) 0;
 }
 
-.lobby-header h1 {
-    font-size: 2.5rem;
-    margin: 0;
-    letter-spacing: -2px;
-    font-weight: 900;
+.balance-icon {
+    font-size: 2rem;
+    margin-bottom: var(--space-sm);
 }
 
-.lobby-header p {
-    color: #666;
-    margin-top: 5px;
-    font-weight: 300;
+.balance-amount {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+    margin-bottom: var(--space-xs);
+}
+
+.balance-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
     text-transform: uppercase;
-    letter-spacing: 3px;
-    font-size: 0.75rem;
+    letter-spacing: 1px;
 }
 
-.tables-grid {
+/* Game Modes */
+.game-modes {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
 }
 
-.table-card {
+.game-card {
     background: var(--bg-elevated);
-    border: 1px solid #222;
-    padding: 20px;
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    border-radius: 8px;
+    gap: var(--space-md);
     text-decoration: none;
-    color: white;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: var(--shadow-md);
+    transition: all var(--speed-fast);
 }
 
-.table-card:hover {
-    transform: translateY(-4px) scale(1.01);
-    border-color: #444;
-    box-shadow: var(--shadow-lg);
+.game-card:active {
+    transform: scale(0.98);
 }
 
-.table-info h3 {
-    margin: 0 0 5px 0;
+.game-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.game-info {
+    flex: 1;
+}
+
+.game-name {
     font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
 }
 
-.table-meta {
-    font-size: 0.8rem;
-    color: #666;
+.game-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.game-meta {
+    text-align: right;
+}
+
+.min-bet {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
     font-family: var(--font-mono);
 }
 
-.join-arrow {
-    font-size: 1.5rem;
-    color: #444;
+/* Rewards Section */
+.section-rewards {
+    margin-bottom: var(--space-xl);
+}
+
+.section-header {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-action {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.reward-card {
+    background: var(--bg-elevated);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.reward-text div:first-child {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.reward-sub {
+    font-size: 0.85rem;
+    color: var(--brand-gold);
+}
+
+.reward-icon {
+    font-size: 2rem;
+}
+
+/* Leaderboard */
+.section-leaderboard {
+    margin-bottom: var(--space-xl);
+}
+
+.leaderboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.leaderboard-item {
+    background: var(--bg-elevated);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.rank {
+    width: 24px;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.player-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--bg-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.player-info {
+    flex: 1;
+}
+
+.player-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.player-score {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
 }
