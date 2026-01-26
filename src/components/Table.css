@@ -77,9 +77,56 @@
     justify-content: center;
     align-items: center;
     padding: var(--space-lg);
-    padding-bottom: calc(var(--space-lg) + 80px);
-    /* Space for controls */
+    padding-bottom: calc(var(--space-lg) + 140px);
+    /* Space for chips + controls */
 }
+
+/* Betting UI - Horizontal Chips */
+.betting-ui {
+    position: fixed;
+    bottom: 70px;
+    /* Above bottom nav */
+    left: 0;
+    right: 0;
+    background: var(--bg-dark);
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    align-items: center;
+}
+
+.chips-row {
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-md);
+    justify-content: center;
+    align-items: center;
+}
+
+.bet-actions {
+    display: flex;
+    gap: var(--space-md);
+    width: 100%;
+    max-width: 400px;
+}
+
+.btn-text {
+    background: transparent;
+    border: 1px solid var(--border-medium);
+    color: var(--text-primary);
+    padding: 12px 24px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all var(--speed-fast);
+}
+
+.btn-text:hover {
+    border-color: var(--text-primary);
+}
+
 
 /* Bottom Stats */
 .bottom-stats {
