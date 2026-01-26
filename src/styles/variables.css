@@ -7,19 +7,28 @@
     --text-secondary: #666666;
     --text-dim: #404040;
 
-    /* Accent Colors */
+    /* Vibrant Accent Colors */
     --accent-green: #4ade80;
+    --accent-mint: #86efac;
+    --accent-blue: #3b82f6;
+    --accent-purple: #a855f7;
     --accent-red: #ef4444;
-    --brand-gold: #f59e0b;
+    --brand-gold: #fbbf24;
 
     /* Card Colors */
     --card-white: #FFFFFF;
     --card-dark: #1a1a1a;
     --card-border: #2a2a2a;
+    --card-mint: #d1fae5;
 
     /* Borders - Minimal */
     --border-subtle: #1a1a1a;
     --border-medium: #2a2a2a;
+
+    /* Gradients - Vibrant */
+    --gradient-blue-purple: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    --gradient-mint-green: linear-gradient(135deg, var(--accent-mint), var(--accent-green));
+    --gradient-gold: linear-gradient(135deg, #fbbf24, #f59e0b);
 
     /* Fonts */
     --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
