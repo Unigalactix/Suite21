@@ -1,8 +1,8 @@
-.hand {
+.hand-container {
     display: flex;
-    gap: -20px;
+    flex-direction: column;
     align-items: center;
-    position: relative;
+    gap: var(--space-md);
 }
 
 .hand-label {
@@ -10,29 +10,68 @@
     color: var(--text-secondary);
     text-transform: uppercase;
     letter-spacing: 1px;
-    margin-bottom: 8px;
     font-weight: 500;
 }
 
-.hand-score {
-    font-size: 0.85rem;
-    color: var(--text-primary);
-    margin-top: 8px;
-    font-family: var(--font-mono);
-    font-weight: 600;
+/* Horizontal card layout with overlap */
+.hand-cards {
+    display: flex;
+    flex-direction: row;
+    position: relative;
+    height: 112px;
+    /* Card height */
+    min-width: 80px;
+    /* Single card width */
 }
 
-/* Soft score indicator */
+.card-wrapper {
+    position: relative;
+    margin-left: -40px;
+    /* Overlap by 50% for nice fanning */
+}
+
+.card-wrapper:first-child {
+    margin-left: 0;
+}
+
+.hand-score {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-weight: 600;
+    margin-top: var(--space-sm);
+}
+
+/* Score states */
 .soft {
     color: var(--accent-green);
 }
 
-/* Bust indicator */
 .bust {
     color: var(--accent-red);
+    font-weight: 700;
 }
 
-/* Blackjack indicator */
 .blackjack {
     color: var(--brand-gold);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* Desktop: Larger cards and spacing */
+@media (min-width: 1025px) {
+    .hand-cards {
+        height: 154px;
+        /* Larger card height */
+        min-width: 110px;
+    }
+
+    .card-wrapper {
+        margin-left: -50px;
+        /* More overlap for desktop */
+    }
+
+    .card-wrapper:first-child {
+        margin-left: 0;
+    }
 }

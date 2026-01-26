@@ -1,28 +1,67 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
+import { settingsManager } from '../utils/settingsManager';
 import './Settings.css';
 
 const Settings = () => {
     const { user, logout } = useUser();
     const navigate = useNavigate();
-    const [sound, setSound] = useState(true);
-    const [vibration, setVibration] = useState(true);
+    const [sound, setSound] = useState(settingsManager.get('sound'));
+    const [vibration, setVibration] = useState(settingsManager.get('vibration'));
+
+    // Save to localStorage when toggles change
+    useEffect(() => {
+        settingsManager.set('sound', sound);
+    }, [sound]);
+
+    useEffect(() => {
+        settingsManager.set('vibration', vibration);
+    }, [vibration]);
 
     const menuItems = [
-        { label: 'Username', value: user?.username || 'krura', action: () => { } },
+        { label: 'Username', value: user?.username || 'Player', action: () => { } },
         { label: 'Send us an email', action: () => window.location.href = 'mailto:support@suite21.com' },
         { label: 'Join our Discord', action: () => window.open('https://discord.gg/suite21', '_blank') },
-        { label: 'Share the app', action: () => { } },
-        { label: 'Hand rankings', action: () => navigate('/help') },
-        { label: 'Restore purchases', action: () => { } },
-        { label: 'Privacy', action: () => { } },
-        { label: 'Credits', action: () => { } },
+        {
+            label: 'Share the app', action: () => {
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Suite21 - Blackjack Game',
+                        text: 'Play blackjack with me!',
+                        url: window.location.origin,
+                    });
+                }
+            }
+        },
+        {
+            label: 'Hand rankings', action: () => {
+                // TODO: Open help modal or navigate to help page
+                alert('Hand rankings coming soon!');
+            }
+        },
+        {
+            label: 'Restore purchases', action: () => {
+                alert('No purchases to restore');
+            }
+        },
+        {
+            label: 'Privacy', action: () => {
+                alert('Privacy policy coming soon');
+            }
+        },
+        {
+            label: 'Credits', action: () => {
+                alert('Made with ❤️ by Suite21 Team');
+            }
+        },
     ];
 
     const handleSignOut = () => {
-        logout();
-        navigate('/');
+        if (confirm('Are you sure you want to sign out?')) {
+            logout();
+            navigate('/');
+        }
     };
 
     return (
@@ -84,7 +123,7 @@ const Settings = () => {
 
                 {/* Version */}
                 <div className="settings-version">
-                    CircuitB 2.21
+                    Suite21 v1.0
                 </div>
             </div>
         </div>

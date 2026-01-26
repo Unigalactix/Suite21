@@ -12,34 +12,47 @@
     background: var(--bg-elevated);
     border-radius: var(--radius-md);
     padding: var(--space-lg);
-    text-align: center;
 }
 
 .banner-icons {
     display: flex;
     justify-content: center;
     gap: var(--space-sm);
-    margin-bottom: var(--space-md);
 }
 
 .reward-day {
-    width: 48px;
-    height: 48px;
+    width: 60px;
     background: var(--bg-surface);
     border-radius: var(--radius-md);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
+    padding: var(--space-sm);
+    text-align: center;
+    transition: all var(--speed-fast);
+    cursor: pointer;
+}
+
+.reward-day.claimable {
+    border: 2px solid var(--accent-green);
+}
+
+.reward-day.claimable:hover {
+    transform: scale(1.05);
+    background: var(--accent-green);
 }
 
 .reward-day.locked {
     opacity: 0.3;
+    cursor: not-allowed;
 }
 
-.banner-text {
-    font-size: 0.85rem;
+.reward-icon {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-xs);
+}
+
+.reward-amount {
+    font-size: 0.7rem;
     color: var(--text-secondary);
+    font-weight: 600;
 }
 
 /* Store Section */
@@ -78,6 +91,11 @@
     transition: all var(--speed-fast);
 }
 
+.store-item:hover {
+    transform: translateY(-4px);
+    border: 1px solid var(--accent-green);
+}
+
 .store-item:active {
     transform: scale(0.95);
 }
@@ -111,4 +129,74 @@
     top: 8px;
     right: 8px;
     font-size: 1rem;
+}
+
+/* Purchase Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: var(--bg-elevated);
+    border-radius: var(--radius-md);
+    padding: var(--space-xl);
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+}
+
+.modal-content h2 {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin-bottom: var(--space-md);
+}
+
+.modal-content p {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-sm);
+}
+
+.modal-actions {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.btn-cancel,
+.btn-confirm {
+    flex: 1;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--speed-fast);
+}
+
+.btn-cancel {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+}
+
+.btn-cancel:hover {
+    background: var(--border-medium);
+}
+
+.btn-confirm {
+    background: var(--accent-green);
+    color: #000;
+}
+
+.btn-confirm:hover {
+    background: var(--accent-mint);
+    transform: scale(1.02);
 }

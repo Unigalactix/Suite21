@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useDrag } from '@use-gesture/react';
 import { useUser } from '../context/UserContext';
 import { useBlackjack } from '../hooks/useBlackjack';
+import { soundManager } from '../utils/soundManager';
 import Hand from './Hand';
 import Controls from './Controls';
 import Chip from './Chip';
@@ -26,16 +27,44 @@ const Table = ({ minBet = 5 }) => {
 
     const accuracy = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 100;
 
-    // Enhanced Swipe Gestures
+    // Detect game end and show result overlay
+    useEffect(() => {
+        if (message && (message.includes('WIN') || message.includes('LOSE') || message.includes('BUST') || message.includes('BLACKJACK') || message.includes('PUSH'))) {
+            const resultType = message.includes('BLACKJACK') ? 'BLACKJACK' :
+                message.includes('BUST') ? 'BUST' :
+                    message.includes('WIN') ? 'WIN' :
+                        message.includes('PUSH') ? 'PUSH' : 'LOSE';
+
+            setGameResult({
+                type: resultType,
+                amount: playerSeat?.wager || 0
+            });
+
+            // Play sound effect
+            if (resultType === 'WIN' || resultType === 'BLACKJACK') {
+                soundManager.play('win');
+                soundManager.vibrate([50, 50, 50]);
+            } else if (resultType !== 'PUSH') {
+                soundManager.play('lose');
+                soundManager.vibrate([100]);
+            }
+        }
+    }, [message, playerSeat]);
+
+    // Enhanced Swipe Gestures with sound
     const bind = useDrag(({ movement: [mx, my], active, cancel, velocity: [vx] }) => {
         if (!active && gameState === 'PLAYING') {
             // Swipe Left = Stand
             if (mx < -80 || vx < -0.5) {
+                soundManager.play('buttonClick');
+                soundManager.vibrate([10]);
                 actions.stand();
                 cancel();
             }
             // Swipe Right = Hit
             else if (mx > 80 || vx > 0.5) {
+                soundManager.play('cardFlip');
+                soundManager.vibrate([10]);
                 actions.hit();
                 cancel();
             }
@@ -50,11 +79,13 @@ const Table = ({ minBet = 5 }) => {
             // Hit: H key or Space
             if (e.key === 'h' || e.key === 'H' || e.key === ' ') {
                 e.preventDefault();
+                soundManager.play('cardFlip');
                 actions.hit();
             }
             // Stand: S key or Enter
             else if (e.key === 's' || e.key === 'S' || e.key === 'Enter') {
                 e.preventDefault();
+                soundManager.play('buttonClick');
                 actions.stand();
             }
         };

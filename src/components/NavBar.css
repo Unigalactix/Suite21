@@ -101,6 +101,10 @@
     content: '🏠';
 }
 
+.icon-rooms::before {
+    content: '🚪';
+}
+
 .icon-profile::before {
     content: '👤';
 }
