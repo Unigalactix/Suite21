@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
 import { getRoomPlayers } from '../supabaseClient';
@@ -7,6 +7,8 @@ import Hand from '../components/Hand';
 import Card from '../components/Card';
 import { addRecentOpponents } from '../utils/recentActivity';
 import './MultiplayerTable.css';
+
+const TableScene3D = lazy(() => import('../components/TableScene3D'));
 
 const MultiplayerTable = () => {
     const { roomId } = useParams();
@@ -53,6 +55,7 @@ const MultiplayerTable = () => {
 
     return (
         <div className="multiplayer-table">
+            <Suspense fallback={null}><TableScene3D /></Suspense>
             <header className="game-header">
                 <button className="back-btn" onClick={() => navigate(`/room/${roomId}`)}>
                      Leave

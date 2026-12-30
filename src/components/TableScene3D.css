@@ -1,0 +1,27 @@
+.table-scene-3d {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 90% 60% at 50% 30%, rgba(255, 184, 77, 0.14), transparent 60%),
+        radial-gradient(ellipse 120% 90% at 50% 110%, #0b5d3b 0%, #062e1d 45%, #04120b 100%),
+        #05070a;
+}
+
+.table-scene-3d canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Soft vignette so UI text stays readable over the 3D table */
+.table-scene-3d::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to bottom, rgba(3, 5, 8, 0.55), transparent 22%, transparent 68%, rgba(3, 5, 8, 0.72)),
+        radial-gradient(ellipse 105% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
+}

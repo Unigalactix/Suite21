@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useDrag } from '@use-gesture/react';
 import { useUser } from '../context/UserContext';
@@ -12,6 +12,8 @@ import GameResultOverlay from './GameResultOverlay';
 import HelpModal from './HelpModal';
 import GestureHints from './GestureHints';
 import './Table.css';
+
+const TableScene3D = lazy(() => import('./TableScene3D'));
 
 const Table = ({ minBet = 5 }) => {
     const navigate = useNavigate();
@@ -143,6 +145,7 @@ const Table = ({ minBet = 5 }) => {
 
     return (
         <div className="table-container" {...bind()}>
+            <Suspense fallback={null}><TableScene3D /></Suspense>
             <div className="table-top-bar">
                 <button
                     className="leave-table-btn"
