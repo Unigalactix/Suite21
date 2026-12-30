@@ -1,7 +1,6 @@
-/* Suite21 table layout — dealer vs player, direct play.
-   One in-flow column: header / dealer / message / player / controls.
-   Nothing is fixed or absolute except the 3D backdrop and toasts,
-   so buttons can never overlap cards or each other. */
+/* Suite21 — clean mobile-blackjack layout, dealer vs player.
+   In-flow column only: header / dealer / center / player / controls.
+   Theme colors come from customization prefs via inline styles. */
 
 .table-container {
     position: relative;
@@ -10,175 +9,131 @@
     height: 100dvh;
     width: 100%;
     overflow: hidden;
-    background-color: #05070a;
-    color: #fff;
     font-family: var(--font-sans);
     touch-action: pan-y;
+    transition: background 0.3s ease;
 }
 
-.table-container > *:not(.table-scene-3d) {
-    position: relative;
-    z-index: 1;
-}
-
-/* ---------- Header ---------- */
+/* ---------- Header: streak/help · balance · menu ---------- */
 .table-header {
     flex: 0 0 auto;
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: 52px 1fr 52px;
     align-items: center;
-    gap: 12px;
-    padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
-    background: linear-gradient(to bottom, rgba(4, 6, 9, 0.72), transparent);
+    padding: calc(12px + env(safe-area-inset-top)) 18px 6px;
 }
 
-.brand {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 1.05rem;
-    letter-spacing: 0.35em;
-    color: #ffd98a;
-    text-shadow: 0 0 18px rgba(255, 184, 77, 0.45);
-    white-space: nowrap;
+.balance {
+    text-align: center;
+    font-size: 1.35rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
 }
 
-.accuracy-pill {
-    justify-self: center;
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-    background: rgba(8, 12, 16, 0.62);
-    border: 1px solid rgba(212, 175, 55, 0.3);
-    border-radius: 999px;
-    padding: 6px 14px;
-    backdrop-filter: blur(6px);
-    white-space: nowrap;
-}
-
-.help-btn {
-    justify-self: end;
-    width: 40px;
-    height: 40px;
+.header-circle {
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
-    background: rgba(8, 12, 16, 0.62);
-    border: 1px solid rgba(212, 175, 55, 0.35);
-    color: #ffd98a;
-    font-size: 1.1rem;
-    font-weight: 600;
+    border: none;
+    background: var(--panel, #17181c);
+    color: #fff;
+    font-size: 0.95rem;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    backdrop-filter: blur(6px);
+    justify-self: start;
 }
 
-.help-btn:hover {
-    border-color: rgba(212, 175, 55, 0.8);
+.header-circle:last-child {
+    justify-self: end;
+}
+
+.menu-dots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+}
+
+.menu-dots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fff;
+    display: block;
 }
 
 /* ---------- Zones ---------- */
 .dealer-zone,
-.player-area-centered {
+.player-zone {
     flex: 1 1 0;
     min-height: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 8px 16px;
+    padding: 4px 16px;
 }
 
-.seat {
+.player-zone {
+    justify-content: flex-end;
+    padding-bottom: 6px;
+}
+
+/* ---------- Center: message + wager chip ---------- */
+.table-center {
+    flex: 0 0 auto;
+    position: relative;
+    min-height: 92px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
-}
-
-.player-stats {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
     justify-content: center;
-}
-
-.bankroll,
-.current-bet {
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    letter-spacing: 0.06em;
-    background: rgba(8, 12, 16, 0.66);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 999px;
-    padding: 6px 14px;
-    backdrop-filter: blur(6px);
-    white-space: nowrap;
-}
-
-.current-bet {
-    border-color: rgba(212, 175, 55, 0.45);
-    color: #ffd98a;
-}
-
-.strategy-hint-inline {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
+    gap: 8px;
+    padding: 0 20px;
     text-align: center;
 }
 
-/* ---------- Message banner (reserved height, never shifts layout) ---------- */
-.table-message-banner {
-    flex: 0 0 auto;
-    align-self: center;
-    max-width: min(92vw, 560px);
-    min-height: 40px;
+.center-message {
+    font-size: clamp(1.7rem, 7vw, 2.6rem);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+}
+
+.wager-chip {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    text-align: center;
-    background: rgba(8, 12, 16, 0.62);
-    border: 1px solid rgba(212, 175, 55, 0.35);
-    border-radius: 999px;
-    padding: 8px 20px;
-    backdrop-filter: blur(6px);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    color: #fff;
+    font-weight: 600;
     font-size: 0.95rem;
+    border: 3px solid rgba(255, 255, 255, 0.35);
+    box-shadow:
+        inset 0 0 0 5px rgba(255, 255, 255, 0.16),
+        0 10px 24px rgba(0, 0, 0, 0.45);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
-.table-message-hint {
+.strategy-hint {
     font-size: 0.82rem;
-    color: var(--text-secondary);
+    color: rgba(255, 255, 255, 0.55);
 }
 
-/* ---------- Controls (in flow, safe-area aware) ---------- */
+/* ---------- Controls ---------- */
 .controls-area {
     flex: 0 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     gap: 12px;
-    padding: 14px 16px calc(16px + env(safe-area-inset-bottom));
-    background: linear-gradient(to top, rgba(4, 6, 9, 0.9), rgba(4, 6, 9, 0.35) 72%, transparent);
-    backdrop-filter: blur(3px);
-    min-height: 132px;
-}
-
-.betting-ui {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    width: 100%;
-}
-
-.chips-row {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 14px;
-    justify-content: center;
-    align-items: center;
+    padding: 10px 16px calc(18px + env(safe-area-inset-bottom));
+    min-height: 150px;
+    justify-content: flex-end;
 }
 
 .bet-actions {
@@ -188,91 +143,78 @@
     max-width: 420px;
 }
 
-.bet-actions .big-btn {
+.btn-deal {
     flex: 1;
-}
-
-.btn-text {
-    background: rgba(8, 12, 16, 0.66);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    color: #fff;
-    padding: 14px 22px;
-    min-height: 52px;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 0.9rem;
-    letter-spacing: 0.08em;
-    cursor: pointer;
-}
-
-.btn-text:hover {
-    border-color: rgba(255, 255, 255, 0.6);
-}
-
-/* ---------- Toast ---------- */
-.achievement-toast {
-    position: fixed;
-    top: calc(64px + env(safe-area-inset-top));
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 70;
-    background: rgba(8, 12, 16, 0.85);
-    border: 1px solid rgba(212, 175, 55, 0.5);
-    border-radius: 999px;
-    padding: 8px 18px;
-    font-size: 0.85rem;
-    text-align: center;
-    pointer-events: none;
-    max-width: 92vw;
-}
-
-.achievement-title {
-    font-weight: 600;
-    color: #ffd98a;
-}
-
-.achievement-desc {
-    color: var(--text-secondary);
-    font-size: 0.78rem;
-}
-
-/* ---------- Small screens ---------- */
-@media (max-width: 560px) {
-    .brand {
-        font-size: 0.9rem;
-        letter-spacing: 0.22em;
-    }
-
-    .accuracy-pill {
-        font-size: 0.7rem;
-        padding: 5px 10px;
-    }
-
-    .controls-area {
-        min-height: 124px;
-        padding-left: 12px;
-        padding-right: 12px;
-    }
-
-    .chips-row {
-        gap: 10px;
-    }
-}
-
-.big-btn {
-    background: linear-gradient(180deg, #ffe9bd, #d4af37);
+    min-height: 56px;
     border: none;
-    color: #1a1206;
-    font-weight: 700;
+    border-radius: 999px;
+    background: #fff;
+    color: #000;
     font-size: 1rem;
-    letter-spacing: 0.1em;
-    padding: 14px 28px;
-    min-height: 52px;
-    border-radius: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
     cursor: pointer;
-    box-shadow: 0 6px 24px rgba(212, 175, 55, 0.35);
     transition: transform 0.12s ease, opacity 0.12s ease;
 }
-.big-btn:hover:not(:disabled) { transform: translateY(-1px); }
-.big-btn:active:not(:disabled) { transform: scale(0.98); }
-.big-btn:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+
+.btn-deal:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.btn-deal:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.btn-deal-wide {
+    flex: 0 1 320px;
+    width: 100%;
+}
+
+.btn-ghost {
+    min-height: 56px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    color: #fff;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-ghost:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* ---------- Win confetti ---------- */
+.confetti {
+    position: absolute;
+    inset: -40px 0 auto 0;
+    height: 220px;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.confetti-piece {
+    position: absolute;
+    top: 0;
+    width: 9px;
+    height: 9px;
+    opacity: 0;
+    animation-name: confetti-fall;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+    animation-fill-mode: forwards;
+}
+
+@keyframes confetti-fall {
+    0% {
+        transform: translate(0, -10px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--confetti-drift), 190px) rotate(var(--confetti-rotate));
+        opacity: 0;
+    }
+}

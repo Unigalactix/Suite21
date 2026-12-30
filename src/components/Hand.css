@@ -2,32 +2,19 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space-md);
+    gap: 8px;
 }
 
-.hand-label {
-    font-size: 0.7rem;
-    color: var(--text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    font-weight: 500;
-}
-
-/* Horizontal card layout with overlap */
 .hand-cards {
     display: flex;
     flex-direction: row;
-    position: relative;
-    height: 126px;
-    /* Match base card height */
-    min-width: 90px;
-    /* Single card width */
+    justify-content: center;
+    min-height: calc(clamp(92px, 27vw, 132px) * 1.4);
 }
 
 .card-wrapper {
     position: relative;
-    margin-left: -36px;
-    /* Slightly less overlap so larger cards stay readable */
+    margin-left: clamp(-52px, -13vw, -38px);
 }
 
 .card-wrapper:first-child {
@@ -35,54 +22,12 @@
 }
 
 .hand-score {
-    font-size: 1.2rem;
-    color: var(--text-primary);
-    font-family: var(--font-mono);
-    font-weight: 600;
-    margin-top: var(--space-sm);
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.75);
+    font-variant-numeric: tabular-nums;
+    min-height: 1.3em;
 }
 
-/* Score states */
-.soft {
-    color: var(--accent-green);
-}
-
-.bust {
-    color: var(--accent-red);
-    font-weight: 700;
-}
-
-.blackjack {
-    color: var(--brand-gold);
-    font-weight: 700;
-    font-size: 1.1rem;
-}
-
-/* Desktop: Larger cards and spacing */
-@media (min-width: 1025px) {
-    .hand-cards {
-        height: 154px;
-        /* Larger card height */
-        min-width: 110px;
-    }
-
-    .card-wrapper {
-        margin-left: -50px;
-        /* More overlap for desktop */
-    }
-
-    .card-wrapper:first-child {
-        margin-left: 0;
-    }
-}
-/* Phones: match larger card height and keep fan compact */
-@media (max-width: 768px) {
-    .hand-cards {
-        height: 154px;
-        min-width: 110px;
-    }
-
-    .card-wrapper {
-        margin-left: -42px;
-    }
-}
+.hand-score .bust { color: #ff7a7a; font-weight: 700; }
+.hand-score .blackjack { color: #ffd98a; font-weight: 700; }
+.hand-score .soft { color: #7ee2b8; }

@@ -92,15 +92,13 @@ export const useBlackjack = (user, updateUserBankroll, minBet = 5) => {
         setBots([...engine.seats.slice(1)]);
         setDealerHand([...engine.dealerHand]);
 
-        // safe score calc
-        const dScore = engine.calculateHandValue(engine.dealerHand);
-        // Hide dealer score if card hidden
+        // Score in the shape Hand expects; hide hole card value while hidden
+        const toScore = (v) => ({ value: v.total, soft: v.isSoft, bust: v.isBust, blackjack: v.isBlackjack });
         if (engine.dealerHand.some(c => c.hidden)) {
-            // approximate showing card
             const showing = engine.dealerHand.filter(c => !c.hidden);
-            setDealerScore(engine.calculateHandValue(showing));
+            setDealerScore(toScore(engine.calculateHandValue(showing)));
         } else {
-            setDealerScore(dScore);
+            setDealerScore(toScore(engine.calculateHandValue(engine.dealerHand)));
         }
         // Update basic strategy hint for the current situation (player vs dealer up-card)
         if (engine.dealerHand[0] && engine.seats[0].hand.length > 0) {
@@ -269,6 +267,31 @@ export const useBlackjack = (user, updateUserBankroll, minBet = 5) => {
             playBotsAndDealer();
         }
         updateState();
+    };
+
+    const doubleDown = () => {
+        const player = engine.seats[0];
+        if (gameState !== 'PLAYING' || player.hand.length !== 2) return;
+        if (player.bankroll < player.bet) {
+            setMessage('Not enough tokens to double.');
+            return;
+        }
+        handleStrategicAction('D');
+        player.bankroll -= player.bet;
+        player.bet *= 2;
+        soundManager.playChip();
+        player.hand.push(engine.drawCard());
+        soundManager.playDeal();
+        const score = engine.calculateHandValue(player.hand);
+        updateState();
+        if (score.isBust) {
+            player.status = 'BUST';
+            soundManager.playBust();
+            setMessage('Bust!');
+        } else {
+            player.status = 'STAND';
+        }
+        playBotsAndDealer();
     };
 
     const stand = () => {
@@ -470,6 +493,7 @@ export const useBlackjack = (user, updateUserBankroll, minBet = 5) => {
         strategyHint,
         roundHistory,
         latestAchievement,
-        actions: { deal: dealGame, hit, stand, placeBet, clearBet, login, changeName, resetRound }
+        winStreak,
+        actions: { deal: dealGame, hit, stand, doubleDown, placeBet, clearBet, login, changeName, resetRound }
     };
 };

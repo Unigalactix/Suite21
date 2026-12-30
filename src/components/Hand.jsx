@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import Card from './Card';
 import './Hand.css';
 
-const Hand = ({ cards = [], score, label, isDealer = false }) => {
+const Hand = ({ cards = [], score, label, isDealer = false, face, back, scoreFirst = false }) => {
     const getScoreDisplay = () => {
         if (!score) return null;
         if (score.bust) return <span className="bust">BUST ({score.value})</span>;
@@ -14,15 +14,15 @@ const Hand = ({ cards = [], score, label, isDealer = false }) => {
 
     return (
         <div className="hand-container">
-            {label && <div className="hand-label">{label}</div>}
+            {scoreFirst && score && <div className="hand-score">{getScoreDisplay()}</div>}
             <div className="hand-cards">
                 {cards.map((card, index) => (
                     <div key={index} className="card-wrapper" style={{ zIndex: index }}>
-                        <Card rank={card.rank} suit={card.suit} hidden={card.hidden} />
+                        <Card rank={card.rank} suit={card.suit} hidden={card.hidden} face={face} back={back} />
                     </div>
                 ))}
             </div>
-            {score && <div className="hand-score">{getScoreDisplay()}</div>}
+            {!scoreFirst && score && <div className="hand-score">{getScoreDisplay()}</div>}
         </div>
     );
 };
@@ -41,6 +41,9 @@ Hand.propTypes = {
     }),
     label: PropTypes.string,
     isDealer: PropTypes.bool,
+    face: PropTypes.object,
+    back: PropTypes.object,
+    scoreFirst: PropTypes.bool,
 };
 
 export default Hand;

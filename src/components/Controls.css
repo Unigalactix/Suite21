@@ -1,139 +1,41 @@
 .controls-container {
     display: flex;
-    gap: 12px;
+    gap: clamp(14px, 5vw, 28px);
     justify-content: center;
     align-items: center;
-}
-
-/* Flat Minimal Buttons */
-.btn-action {
-    background: var(--card-white);
-    border: none;
-    color: #000;
-    font-family: var(--font-sans);
-    font-weight: 600;
-    font-size: 0.95rem;
-    padding: 16px 32px;
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    letter-spacing: 0.5px;
-    transition: all var(--speed-fast);
-    text-transform: uppercase;
-    min-width: 100px;
-}
-
-.btn-action:hover:not(:disabled) {
-    background: #f5f5f5;
-    transform: scale(1.02);
-}
-
-.btn-action:active:not(:disabled) {
-    transform: scale(0.98);
-}
-
-.btn-action:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
-}
-
-/* Hit Button - Primary */
-.btn-hit {
-    background: var(--card-white);
-    color: #000;
-}
-
-/* Stand Button - Secondary */
-.btn-stand {
-    background: var(--card-dark);
-    color: #fff;
-    border: 1px solid var(--border-medium);
-}
-
-.btn-stand:hover:not(:disabled) {
-    background: #2a2a2a;
-}
-
-/* Double Button - Accent */
-.btn-double {
-    background: var(--accent-green);
-    color: #000;
-}
-
-.btn-double:hover:not(:disabled) {
-    background: #22c55e;
-}
-
-/* Primary Big Button */
-.btn-primary {
-    background: var(--card-white);
-    border: none;
-    color: #000;
-    font-family: var(--font-sans);
-    font-weight: 700;
-    font-size: 1rem;
-    padding: 18px 48px;
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    letter-spacing: 1px;
-    transition: all var(--speed-fast);
-    text-transform: uppercase;
-}
-
-.btn-primary:hover:not(:disabled) {
-    background: #f5f5f5;
-    transform: scale(1.02);
-}
-
-.btn-primary:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
-}
-
-/* Keyboard hints */
-kbd {
-    display: block;
-    font-size: 0.65rem;
-    opacity: 0.4;
-    margin-top: 4px;
-    font-family: var(--font-mono);
-}
-
-/* Desktop: Larger buttons */
-@media (min-width: 1025px) {
-    .btn-action {
-        padding: 18px 40px;
-        font-size: 1rem;
-        min-width: 120px;
-    }
-
-    .btn-primary {
-        padding: 20px 56px;
-        font-size: 1.1rem;
-    }
-}
-/* Direct-play polish: wrap safely, comfortable touch targets */
-.controls-container {
-    flex-wrap: wrap;
     width: 100%;
-    max-width: 560px;
 }
-.btn-action, .btn-primary {
-    min-height: 56px;
-    border-radius: 12px;
-    display: inline-flex;
+
+.btn-circle {
+    width: clamp(84px, 24vw, 104px);
+    height: clamp(84px, 24vw, 104px);
+    border-radius: 50%;
+    border: none;
+    background: var(--panel, #17181c);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    flex: 1 1 130px;
-    max-width: 220px;
+    gap: 2px;
+    font-size: 0.92rem;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: transform 0.12s ease, opacity 0.12s ease;
 }
-.btn-action kbd, .btn-primary kbd {
-    display: inline-block;
-    margin-top: 0;
-    border: 1px solid currentColor;
-    border-radius: 4px;
-    padding: 1px 5px;
+
+.btn-circle:active:not(:disabled) {
+    transform: scale(0.94);
 }
-@media (hover: none) {
-    .btn-action kbd, .btn-primary kbd { display: none; }
+
+.btn-circle:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.btn-circle-icon {
+    font-size: 1.45rem;
+    line-height: 1;
+    font-weight: 300;
 }
