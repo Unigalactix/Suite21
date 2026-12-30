@@ -12,8 +12,7 @@ body {
     margin: 0;
     padding: 0;
     min-height: 100vh;
-    overflow-y: auto;
-    /* Allow scrolling */
+    overflow: hidden;
 }
 
 #root {
@@ -31,40 +30,7 @@ body {
     }
 }
 
-/* Tablet: Comfortable medium layout */
-@media (min-width: 769px) and (max-width: 1024px) {
-    body {
-        display: flex;
-        justify-content: center;
-        background: linear-gradient(135deg, #000 0%, #0a0a0a 100%);
-    }
 
-    #root {
-        max-width: 768px;
-        margin: 0 auto;
-        box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
-    }
-}
-
-/* Desktop: Wide spacious layout */
-@media (min-width: 1025px) {
-    body {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background: linear-gradient(135deg, #000 0%, #1a1a1a 50%, #0a0a0a 100%);
-        padding: 20px;
-    }
-
-    #root {
-        max-width: 1200px;
-        width: 100%;
-        border-radius: 12px;
-        overflow: hidden;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
-        background: var(--bg-dark);
-    }
-}
 
 /* Hide scrollbar for cleaner look */
 ::-webkit-scrollbar {

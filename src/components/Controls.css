@@ -111,3 +111,29 @@ kbd {
         font-size: 1.1rem;
     }
 }
+/* Direct-play polish: wrap safely, comfortable touch targets */
+.controls-container {
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 560px;
+}
+.btn-action, .btn-primary {
+    min-height: 56px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 1 1 130px;
+    max-width: 220px;
+}
+.btn-action kbd, .btn-primary kbd {
+    display: inline-block;
+    margin-top: 0;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    padding: 1px 5px;
+}
+@media (hover: none) {
+    .btn-action kbd, .btn-primary kbd { display: none; }
+}

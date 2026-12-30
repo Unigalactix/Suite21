@@ -14,13 +14,19 @@ export const UserProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
-    // Restore session on mount
+    // Direct-play mode: always start as a local guest player.
+    // Bankroll persists on this device; no login or profile needed.
+    // (login/logout/migrateAccount below are kept for a future accounts UI.)
     useEffect(() => {
-        const phone = localStorage.getItem('suite21_last_user');
-        if (phone) {
-            const saved = getLocalParams(phone);
-            if (saved) setUser(saved);
-        }
+        const guestId = 'guest_local';
+        const saved = getLocalParams(guestId);
+        setUser(saved || {
+            player_id: guestId,
+            username: 'Player',
+            avatar: '🂡',
+            bankroll: 1000,
+            hands_played: 0,
+        });
         setLoading(false);
     }, []);
 
@@ -65,7 +71,7 @@ export const UserProvider = ({ children }) => {
         const updated = { ...user, bankroll: newBankroll };
         setUser(updated);
         saveLocalParams(user.player_id, updated);
-        if (supabase) {
+        if (supabase && !user.player_id.startsWith('guest_')) {
             supabase.from('game_stats')
                 .update({ bankroll: newBankroll })
                 .eq('player_id', user.player_id)

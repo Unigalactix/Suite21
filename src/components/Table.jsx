@@ -1,5 +1,5 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useDrag } from '@use-gesture/react';
 import { useUser } from '../context/UserContext';
 import { useBlackjack } from '../hooks/useBlackjack';
@@ -10,21 +10,17 @@ import Controls from './Controls';
 import Chip from './Chip';
 import GameResultOverlay from './GameResultOverlay';
 import HelpModal from './HelpModal';
-import GestureHints from './GestureHints';
 import './Table.css';
 
 const TableScene3D = lazy(() => import('./TableScene3D'));
 
 const Table = ({ minBet = 5 }) => {
-    const navigate = useNavigate();
     const { minBet: minBetParam } = useParams();
     const resolvedMinBet = Number(minBetParam) || minBet;
     const { user, updateBankroll } = useUser();
     const { settings, updateSetting } = useSettings();
     const [showHelp, setShowHelp] = useState(false);
     const [gameResult, setGameResult] = useState(null);
-    const [showSessionSummary, setShowSessionSummary] = useState(false);
-    const [sessionSummary, setSessionSummary] = useState(null);
     const {
         gameState,
         playerSeat,
@@ -39,35 +35,7 @@ const Table = ({ minBet = 5 }) => {
     } = useBlackjack(user, updateBankroll, resolvedMinBet);
 
     const accuracy = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 100;
-    const [showGuidedHand, setShowGuidedHand] = useState(!settings?.hasSeenGuidedHand);
 
-    const handleLeaveTable = () => {
-        if (!roundHistory || roundHistory.length === 0) {
-            navigate('/');
-            return;
-        }
-
-        let wins = 0;
-        let losses = 0;
-        let pushes = 0;
-        let net = 0;
-
-        roundHistory.forEach((h) => {
-            if (h.result === 'WIN' || h.result === 'BLACKJACK') wins++;
-            else if (h.result === 'PUSH') pushes++;
-            else losses++;
-            if (typeof h.delta === 'number') net += h.delta;
-        });
-
-        setSessionSummary({
-            hands: roundHistory.length,
-            wins,
-            losses,
-            pushes,
-            net,
-        });
-        setShowSessionSummary(true);
-    };
 
     // Detect game end and show result overlay
     useEffect(() => {
@@ -136,36 +104,24 @@ const Table = ({ minBet = 5 }) => {
         return () => window.removeEventListener('keydown', handleKeyPress);
     }, [gameState, actions]);
 
-    useEffect(() => {
-        if (showGuidedHand && gameState === 'PLAYING') {
-            updateSetting('hasSeenGuidedHand', true);
-            setShowGuidedHand(false);
-        }
-    }, [showGuidedHand, gameState, updateSetting]);
 
     return (
         <div className="table-container" {...bind()}>
             <Suspense fallback={null}><TableScene3D /></Suspense>
-            <div className="table-top-bar">
-                <button
-                    className="leave-table-btn"
-                    onClick={handleLeaveTable}
-                >
-                    Leave table
-                </button>
-            </div>
-            <div className="table-header">
-                <div style={{ position: 'absolute', left: 20, fontSize: '0.8rem', color: '#666' }}>
-                    ACCURACY: <span style={{ color: accuracy > 90 ? '#4CEDA7' : '#FFF' }}>{accuracy}%</span>
+            <header className="table-header">
+                <div className="brand">SUITE&nbsp;21</div>
+                <div className="accuracy-pill" title="Basic-strategy accuracy">
+                    Accuracy <strong style={{ color: accuracy > 90 ? '#4CEDA7' : '#FFF' }}>{accuracy}%</strong>
                 </div>
                 <button
                     className="help-btn"
                     onClick={() => setShowHelp(true)}
                     title="Game Rules"
+                    aria-label="Game rules"
                 >
                     ?
                 </button>
-            </div>
+            </header>
 
             {/* Dealer Zone */}
             <div className="dealer-zone">
@@ -193,18 +149,8 @@ const Table = ({ minBet = 5 }) => {
                     <Hand
                         cards={playerSeat.hand}
                         score={null}
-                        label={playerSeat.name || "You"}
+                        label="You"
                     />
-                    <div
-                        className="change-name-btn"
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            const newName = prompt("Enter new display name:", playerSeat.name);
-                            if (newName) actions.changeName(newName);
-                        }}
-                    >
-                        ✏️
-                    </div>
                     <div className="player-stats">
                         <div className="bankroll">TOKENS: ₮{playerSeat.bankroll}</div>
                         <div className="current-bet">WAGER: ₮{playerSeat.bet}</div>
@@ -242,38 +188,10 @@ const Table = ({ minBet = 5 }) => {
                     />
                 )}
 
-                {gameState === 'RESOLUTION' && (
-                    <button className="big-btn" onClick={() => actions.resetRound()}>
-                        NEW HAND
-                    </button>
-                )}
             </div>
-
-            {/* Round History Drawer */}
-            {roundHistory && roundHistory.length > 0 && (
-                <div className="round-history-drawer">
-                    <div className="round-history-header">Recent Hands</div>
-                    <div className="round-history-list">
-                        {roundHistory.map((h) => (
-                            <div key={h.id} className="round-history-item">
-                                <span className={`result-tag result-${h.result.toLowerCase()}`}>{h.result}</span>
-                                <span className="round-meta">Bet ₮{h.bet}</span>
-                                {typeof h.delta === 'number' && (
-                                    <span className="round-delta">
-                                        {h.delta > 0 ? `+₮${h.delta}` : h.delta < 0 ? `-₮${Math.abs(h.delta)}` : '₮0'}
-                                    </span>
-                                )}
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            )}
 
             {/* Help Modal */}
             {showHelp && <HelpModal onClose={() => setShowHelp(false)} />}
-
-            {/* Gesture Hints */}
-            <GestureHints />
 
             {/* Game Result Overlay */}
             {gameResult && (
@@ -281,17 +199,6 @@ const Table = ({ minBet = 5 }) => {
                     result={gameResult}
                     onClose={() => setGameResult(null)}
                 />
-            )}
-
-            {/* Guided Hand Overlay */}
-            {showGuidedHand && gameState === 'BETTING' && (
-                <div className="guided-hand-overlay">
-                    <div className="guided-hand-card">
-                        <div className="guided-title">Try your first hand</div>
-                        <div className="guided-body">Place a bet, then use HIT (H) and STAND (S). We9ll show basic strategy tips as you play.</div>
-                        <button className="big-btn" onClick={() => setShowGuidedHand(false)}>Got it</button>
-                    </div>
-                </div>
             )}
 
             {/* Achievement Toast */}
@@ -302,45 +209,6 @@ const Table = ({ minBet = 5 }) => {
                 </div>
             )}
 
-            {/* Session Summary Modal */}
-            {showSessionSummary && sessionSummary && (
-                <div className="session-summary-backdrop">
-                    <div className="session-summary-card">
-                        <div className="session-summary-title">Session summary</div>
-                        <div className="session-summary-row">
-                            <span>Hands played</span>
-                            <span>{sessionSummary.hands}</span>
-                        </div>
-                        <div className="session-summary-row">
-                            <span>Wins</span>
-                            <span>{sessionSummary.wins}</span>
-                        </div>
-                        <div className="session-summary-row">
-                            <span>Losses</span>
-                            <span>{sessionSummary.losses}</span>
-                        </div>
-                        <div className="session-summary-row">
-                            <span>Pushes</span>
-                            <span>{sessionSummary.pushes}</span>
-                        </div>
-                        <div className="session-summary-row session-summary-net">
-                            <span>Net tokens</span>
-                            <span className={sessionSummary.net >= 0 ? 'positive' : 'negative'}>
-                                {sessionSummary.net >= 0 ? `+₮${sessionSummary.net}` : `-₮${Math.abs(sessionSummary.net)}`}
-                            </span>
-                        </div>
-                        <button
-                            className="big-btn session-summary-close"
-                            onClick={() => {
-                                setShowSessionSummary(false);
-                                navigate('/');
-                            }}
-                        >
-                            Close & leave table
-                        </button>
-                    </div>
-                </div>
-            )}
         </div>
     );
 };
