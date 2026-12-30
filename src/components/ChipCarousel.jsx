@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { CHIP_VALUES } from '../utils/stylePrefs';
+import CasinoChip from './CasinoChip';
 import './ChipCarousel.css';
 
 /**
@@ -54,7 +55,6 @@ const ChipCarousel = ({ colors, selected, onSelect, onAdd }) => {
                         ref={(el) => { itemRefs.current[value] = el; }}
                         type="button"
                         className={`carousel-chip${value === selected ? ' is-selected' : ''}`}
-                        style={{ background: colors[value] }}
                         aria-label={value === selected ? `Add ${value} to bet` : `Select ${value} chip`}
                         onClick={() => {
                             if (value === selected) {
@@ -66,7 +66,7 @@ const ChipCarousel = ({ colors, selected, onSelect, onAdd }) => {
                             }
                         }}
                     >
-                        {value}
+                        <CasinoChip value={value} color={colors[value]} size={96} />
                     </button>
                 ))}
             </div>

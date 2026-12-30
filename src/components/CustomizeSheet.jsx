@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import {
     FACE_STYLES, BACK_STYLES, THEMES, CHIP_STYLES, CHIP_VALUES,
 } from '../utils/stylePrefs';
+import CasinoChip from './CasinoChip';
 import './CustomizeSheet.css';
 
 /**
@@ -124,13 +125,12 @@ const CustomizeSheet = ({ prefs, onChange, onClose }) => {
                             >
                                 <span className="preview-chips">
                                     {CHIP_VALUES.slice(0, 4).map((value) => (
-                                        <span
+                                        <CasinoChip
                                             key={value}
-                                            className="preview-chip"
-                                            style={{ background: style.colors[value] }}
-                                        >
-                                            {value}
-                                        </span>
+                                            value={value}
+                                            color={style.colors[value]}
+                                            size={62}
+                                        />
                                     ))}
                                 </span>
                                 <span className="customize-option-name">{style.name}</span>

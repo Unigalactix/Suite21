@@ -10,6 +10,7 @@ import {
 import Hand from './Hand';
 import Controls from './Controls';
 import ChipCarousel from './ChipCarousel';
+import CasinoChip from './CasinoChip';
 import CustomizeSheet from './CustomizeSheet';
 import HelpModal from './HelpModal';
 import './Table.css';
@@ -209,12 +210,12 @@ const Table = ({ minBet = 5 }) => {
                 {isWin && <Confetti />}
                 {centerText() && <div className="center-message">{centerText()}</div>}
                 {playerSeat.bet > 0 && gameState !== 'BETTING' && (
-                    <div
-                        className="wager-chip"
-                        style={{ background: chipColors[selectedChip] || '#d63384' }}
-                        aria-label={`Wager ${playerSeat.bet}`}
-                    >
-                        {playerSeat.bet}
+                    <div className="wager-chip" aria-label={`Wager ${playerSeat.bet}`}>
+                        <CasinoChip
+                            value={playerSeat.bet}
+                            color={chipColors[selectedChip] || '#d63384'}
+                            size={64}
+                        />
                     </div>
                 )}
                 {gameState === 'PLAYING' && strategyHint && (

@@ -1,0 +1,11 @@
+.casino-chip {
+    display: inline-flex;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+    line-height: 0;
+}
+
+.casino-chip svg {
+    display: block;
+}
